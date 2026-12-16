@@ -25,6 +25,8 @@ import {reconciliationTools,readReconciliation} from './reconciliation-reads.mjs
 
 import {administrationTools,readAdministration} from './administration-reads.mjs';
 
+import {listPaymentSessions,readPaymentLinkStatistics} from './session-statistics.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -168,6 +170,14 @@ export function createServer() {
         try{return reply(await readAdministration(config(),t.operation,input));}
         catch(error){return diagnosticFailure('Test administration read unavailable or identity unverified.',error);}
       });
+  }
+  for(const [name,fn,description] of [
+    ['kashier_list_sandbox_payment_sessions',listPaymentSessions,'List minimized sessions from the default provider page only. No fulfillment authorization.'],
+    ['kashier_get_sandbox_payment_link_statistics',readPaymentLinkStatistics,'Read partial payment link statistics without inferring currency.']
+  ]){
+    server.registerTool(name,{description,inputSchema:z.strictObject({}),annotations:{readOnlyHint:true,openWorldHint:true}},async()=>{
+      try{return reply(await fn(config()));}catch(error){return diagnosticFailure('Session or statistics test read unavailable or unverified.',error);}
+    });
   }
   return server;
 }

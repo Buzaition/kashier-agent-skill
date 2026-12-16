@@ -101,3 +101,7 @@ Operator confirmed 50/50 tests and 11 webhook event catalog records, including s
 ## Phase 4C — administration reads
 
 Operator confirmed 54/54 tests and coverage report; eligible instant settlement transactions returned HTTP 401, cause unconfirmed. Added seven test-only reads for bulk billing batches (summary/detail/item with verified parent), test terminals (strict merchant and mode), payment-link history and product timeline. No customer names, actor details, hardware serials or changed field values returned. Fixed local shape probe `node --env-file=.env scripts/probe-session-statistics.mjs` for session list and link stats; these two remain pending. Actual calls and nonempty compatibility unverified. 57 tools, 58 written tests (4 new pending), 50 network previews, 19 offline previews, 90 pending. No live access or new writes.
+
+## Phase 4D
+
+58/58 tests passed per operator. Empty billing batch read connected; session and statistics shapes observed. Two minimized test GET tools added, plus local shape probe `node --env-file=.env scripts/probe-administration.mjs`. 59 tools, 61 written tests (3 pending), 52 network previews, 19 offline, 88 pending. Nine normalized authenticated endpoint observations. Terminal shape unresolved; stats partial; default session page only. No writes or live access.

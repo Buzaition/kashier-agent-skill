@@ -17,7 +17,13 @@
       "method": "GET",
       "operationId": "listPaymentSessions",
       "module": "Payment sessions",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_payment_sessions",
+      "verification": {
+        "level": "authenticated_shape_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator shape probe succeeded; normalized MCP acceptance pending."
+      }
     },
     {
       "path": "/v3/payment/sessions/{sessionId}/payment",
@@ -385,7 +391,13 @@
       "method": "GET",
       "operationId": "getPaymentLinkStatistics",
       "module": "Payment links",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_payment_link_statistics",
+      "verification": {
+        "level": "authenticated_shape_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator shape probe succeeded; normalized MCP acceptance pending."
+      }
     },
     {
       "path": "/v2/payment-link/{paymentLinkId}",
@@ -756,7 +768,12 @@
       "operationId": "listBatches",
       "module": "Bulk batches",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_billing_batches"
+      "tool": "kashier_list_sandbox_billing_batches",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator returned empty items."
+      }
     },
     {
       "path": "/v2/batch",

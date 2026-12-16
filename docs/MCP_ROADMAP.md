@@ -65,3 +65,5 @@ Phase 4A: operator confirmed 45/45 tests; discount list connected (empty), webho
 Phase 4B: 50/50 tests and 11 webhook catalog records confirmed by operator. Added five read-only reconciliation endpoints; strict tenant checks, no financial actions. 43 network and 19 offline previews, 97 pending; eight authenticated endpoint observations. Four new tests and actual calls pending. Session list/statistics response contracts unspecified; defer pending probe.
 
 Phase 4C: 54/54 tests passed per operator; eligible instant settlement HTTP 401 unconfirmed cause. Added seven administration read previews and local session/statistics shape probe. 50 network, 19 offline, 90 pending. Four new tests pending, no financial execution or new verified endpoints.
+
+Phase 4D: 58/58 tests passed, billing batch list connected. Added session and partial statistics reads and terminal shape probe. 52 network, 19 offline, 88 pending; 3 new tests pending.

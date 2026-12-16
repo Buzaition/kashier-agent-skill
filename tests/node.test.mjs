@@ -50,3 +50,5 @@ import '../mcp/test/webhook-probe.test.mjs';
 import '../mcp/test/reconciliation-reads.test.mjs';
 
 import '../mcp/test/administration-reads.test.mjs';
+
+import '../mcp/test/session-statistics.test.mjs';
