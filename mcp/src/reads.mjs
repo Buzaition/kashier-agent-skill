@@ -2,7 +2,7 @@ import {origin,configurationStatus} from './core.mjs';
 
 const routes=Object.freeze({banks:'/v2/constants/banks',cities:'/v2/constants/cities',countries:'/v2/constants/countries',industries:'/v2/constants/industries',methods:'/v2/constants/payment-method-definition'});
 const limitBytes=8*1024*1024;
-async function getJson(path,secret,fetcher) {
+export async function getJson(path,secret,fetcher) {
   const headers={Accept:'application/json'};
   if(secret) headers.Authorization=secret;
   const response=await fetcher(origin+path,{method:'GET',headers,redirect:'error',signal:AbortSignal.timeout(15000)});

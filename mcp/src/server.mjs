@@ -9,6 +9,8 @@ import { listConstants, lookupSandboxOrder, listSandboxTransactions } from './re
 
 import { prepareOrderOperation } from './order-operations.mjs';
 
+import { listMerchantResource, getMerchantResource } from './merchant-resources.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 export function createServer() {
@@ -74,6 +76,22 @@ export function createServer() {
   },async input=>{
     try{return reply(prepareOrderOperation(input));}catch{return failure('Invalid operation preview input. No request was sent.');}
   });
+  for(const [kind,label] of [['payment_links','payment links'],['payment_pages','payment pages'],['customers','customer identifiers only'],['products','products'],['categories','categories']]){
+    server.registerTool('kashier_list_sandbox_'+kind,{
+      description:'List minimized '+label+' for the configured test merchant. Requires operator opt-in; no production access.',
+      inputSchema:z.object({page:z.number().int().min(1).max(1000).optional()}),
+      annotations:{readOnlyHint:true,openWorldHint:true}
+    },async input=>{
+      try{return reply(await listMerchantResource(config(),kind,input));}catch{return failure('Sandbox resource list unavailable or identity could not be verified.');}
+    });
+    server.registerTool('kashier_get_sandbox_'+kind,{
+      description:'Get minimized '+label+' by exact provider identifier for the configured test merchant. Requires operator opt-in.',
+      inputSchema:z.object({id:z.string().regex(/^[A-Za-z0-9_-]{1,128}$/)}),
+      annotations:{readOnlyHint:true,openWorldHint:true}
+    },async({id})=>{
+      try{return reply(await getMerchantResource(config(),kind,id));}catch{return failure('Sandbox resource lookup unavailable or identity could not be verified.');}
+    });
+  }
   return server;
 }
 const handle = serveStdio(createServer);

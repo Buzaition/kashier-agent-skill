@@ -256,7 +256,8 @@
       "method": "GET",
       "operationId": "listCustomers",
       "module": "Customers",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_customers"
     },
     {
       "path": "/v2/customers",
@@ -270,7 +271,8 @@
       "method": "GET",
       "operationId": "getCustomer",
       "module": "Customers",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_customers"
     },
     {
       "path": "/v2/customers/{id}",
@@ -340,7 +342,8 @@
       "method": "GET",
       "operationId": "listPaymentLinks",
       "module": "Payment links",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_payment_links"
     },
     {
       "path": "/v2/payment-link",
@@ -361,7 +364,8 @@
       "method": "GET",
       "operationId": "getPaymentLink",
       "module": "Payment links",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_payment_links"
     },
     {
       "path": "/v2/payment-link/{paymentLinkId}",
@@ -431,14 +435,16 @@
       "method": "GET",
       "operationId": "listPaymentPages",
       "module": "Payment pages",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_payment_pages"
     },
     {
       "path": "/v2/paymentPage/{id}",
       "method": "GET",
       "operationId": "getPaymentPage",
       "module": "Payment pages",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_payment_pages"
     },
     {
       "path": "/v2/paymentPage/{id}",
@@ -973,7 +979,8 @@
       "method": "GET",
       "operationId": "listProducts",
       "module": "Products",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_products"
     },
     {
       "path": "/v2/products",
@@ -987,7 +994,8 @@
       "method": "GET",
       "operationId": "getProduct",
       "module": "Products",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_products"
     },
     {
       "path": "/v2/products/{id}",
@@ -1043,7 +1051,8 @@
       "method": "GET",
       "operationId": "listCategories",
       "module": "Categories",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_categories"
     },
     {
       "path": "/v2/category",
@@ -1057,7 +1066,8 @@
       "method": "GET",
       "operationId": "getCategory",
       "module": "Categories",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_categories"
     },
     {
       "path": "/v2/category/{id}",

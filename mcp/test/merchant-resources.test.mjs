@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {listMerchantResource,getMerchantResource} from '../src/merchant-resources.mjs';
+const c={mode:'test',merchantId:'MID-test',secretKey:'ksk_test_fake',merchantReads:true};
+const row={_id:'abc',paymentLinkId:'PL-1',merchantId:c.merchantId,name:'Demo',emailAddress:'private@example.com',phoneNumber:'01000000000',customerId:'C-1',price:20,currency:'EGP',customFields:[{value:'private'}],timeLine:[{email:'private'}]};
+const mock=(path,body)=>async(url,opts)=>{
+  assert.equal(url,'https://test-api.kashier.io'+path);
+  assert.equal(opts.headers.Authorization,c.secretKey);assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');
+  return new Response(JSON.stringify(body));
+};
+const cases=[
+ ['payment_links','/v2/payment-link',{data:[row]},{data:row},'PL-1'],
+ ['payment_pages','/v2/paymentPage',{body:[row]},{body:row},'abc'],
+ ['customers','/v2/customers',{body:{customers:[row],totalCustomers:1}},{body:row},'abc'],
+ ['products','/v2/products',{data:[row]},{data:row},'abc'],
+ ['categories','/v2/category',{data:[row]},{body:row},'abc']
+];
+test('all five resource lists use documented envelopes and bounded pagination',async()=>{
+  for(const [kind,path,body] of cases){
+    const r=await listMerchantResource(c,kind,{},mock(path+'?page=1&limit=20'+(kind==='categories'?'&sortBy=name':''),body));
+    assert.equal(r.items.length,1);assert.equal(r.mode,'test');assert.ok(!JSON.stringify(r).includes('private'));
+  }
+});
+test('all five detail reads verify exact identifiers and strip private fields',async()=>{
+  for(const [kind,path,,detail,id] of cases){
+    const r=await getMerchantResource(c,kind,id,mock(path+'/'+id,detail));
+    assert.equal(r.item._id,'abc');assert.ok(!JSON.stringify(r).includes('private'));assert.ok(!JSON.stringify(r).includes('01000000000'));
+    if(kind==='customers')assert.deepEqual(r.item,{_id:'abc',customerId:'C-1'});
+  }
+});
+test('resource reads require local opt-in, test secret, fixed routes and valid ids',async()=>{
+  const never=()=>assert.fail('network forbidden');
+  for(const patch of [{merchantReads:false},{mode:'live'},{secretKey:'ksk_live_fake'},{merchantId:''}])
+    await assert.rejects(listMerchantResource({...c,...patch},'products',{},never));
+  await assert.rejects(listMerchantResource(c,'../orders',{},never));
+  await assert.rejects(getMerchantResource(c,'products','../abc',never));
+  await assert.rejects(listMerchantResource(c,'products',{page:0},never));
+});
+test('merchant and record mismatches fail closed including missing merchant',async()=>{
+  for(const merchantId of [undefined,'other'])
+    await assert.rejects(listMerchantResource(c,'products',{},mock('/v2/products?page=1&limit=20',{data:[{...row,merchantId}]})));
+  await assert.rejects(getMerchantResource(c,'products','abc',mock('/v2/products/abc',{data:{...row,_id:'different'}})));
+  await assert.rejects(listMerchantResource(c,'products',{},mock('/v2/products?page=1&limit=20',{data:Array(21).fill(row)})));
+});

@@ -30,3 +30,5 @@ import '../mcp/test/inventory.test.mjs';
 import '../mcp/test/reads.test.mjs';
 
 import '../mcp/test/order-operations.test.mjs';
+
+import '../mcp/test/merchant-resources.test.mjs';

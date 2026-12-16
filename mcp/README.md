@@ -32,7 +32,7 @@ https://developers.kashier.io/docs/api-reference/payment-sessions/getPaymentSess
 https://developers.kashier.io/docs/get-started/secret-keys
 https://developers.kashier.io/openapi.yaml
 
-The pinned v3 specification is now inventoried: 159 operations, 132 paths, 21 modules. Nine endpoint previews (including five public reference reads); zero real sandbox verifications. Five additional order operations have offline contract previews; 145 operations are pending review. The inventory is metadata only, not an arbitrary HTTP executor. The pinned specification declares a proprietary license; confirm redistribution rights before public distribution. See ../docs/MCP_ROADMAP.md.
+The pinned v3 specification is now inventoried: 159 operations, 132 paths, 21 modules. Nineteen endpoint previews (including five public reference reads); zero real sandbox verifications. Five additional order operations have offline contract previews; 135 operations are pending review. The inventory is metadata only, not an arbitrary HTTP executor. The pinned specification declares a proprietary license; confirm redistribution rights before public distribution. See ../docs/MCP_ROADMAP.md.
 
 ## Phase 3A preview
 
@@ -41,3 +41,7 @@ Five public reference tools: `kashier_list_banks`, `kashier_list_cities`, `kashi
 ## Phase 3B preview
 
 `kashier_prepare_sandbox_order_operation` constructs an offline, non-executable request preview for refund, capture, void or reversal. It cannot move money, does not verify eligibility or balances, and never calls an API. Common FEP route is explicit in the spec for refund/capture/void; reversal origin and the separate aliases need confirmation. No financial write is implemented. Public banks endpoint was observed successfully through the operator's MCP Inspector (46 entries) on 2026-12-16; authenticated sandbox acceptance remains zero.
+
+## Phase 3C — merchant resource reads
+
+Ten list/get tools cover payment links, pages, customers, products and categories. Require KASHIER_ENABLE_SANDBOX_MERCHANT_READS=true and a separately configured test merchant and test secret; disabled by default. All queries use fixed test origin, bounded pagination, exact IDs for details, strict merchant matching and projected fields. Customer outputs include IDs and timestamps only; no names, contacts or audit timelines. No create/update/delete/share/export functionality. Actual authenticated test account behavior and response contracts remain unverified. The 15/15 Phase 3B unit tests and successful offline refund MCP invocation were reported by the operator on 2026-12-16.
