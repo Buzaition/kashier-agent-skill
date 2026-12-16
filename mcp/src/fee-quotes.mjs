@@ -36,3 +36,18 @@ export async function calculatePaymentFee(c,input,fetcher=fetch){
   if(!d||!['amount','fees','totalAmount'].every(k=>moneyNumber(d[k]))||d.amount!==Number(value)||d.interactionSource!==input.interactionSource||!['EGP','USD','GBP','EUR'].includes(d.currency))throw new SafeDiagnostic('FEE_CONTRACT_MISMATCH',{shape:responseShape(d)});
   return {mode:'test',amount:d.amount,fees:d.fees,totalAmount:d.totalAmount,currency:d.currency,interactionSource:d.interactionSource,quoteOnly:true,financialExecutionEnabled:false};
 }
+
+/** Report observed sandbox fields without interpreting them as fees or a payable total. */
+export async function observePaymentFee(c,input,fetcher=fetch){
+  requireRead(c);exactInput(input,['amount','interactionSource']);
+  const value=amount(input.amount);
+  if(!['POS','ECOMMERCE'].includes(input.interactionSource))throw Error('Unsupported channel');
+  const q=new URLSearchParams({amount:value,interactionSource:input.interactionSource});
+  const d=await getJson('/v2/payment-fees/calculate?'+q,c.secretKey,fetcher);
+  if(!d||!moneyNumber(d.amount)||!moneyNumber(d.originalAmount)||d.originalAmount!==Number(value))
+    throw new SafeDiagnostic('FEE_CONTRACT_MISMATCH',{shape:responseShape(d)});
+  return {mode:'test',requestedAmount:Number(value),requestedInteractionSource:input.interactionSource,
+    returnedAmount:d.amount,returnedOriginalAmount:d.originalAmount,semanticsVerified:false,
+    quoteVerified:false,financialExecutionEnabled:false,
+    warning:'Observed numeric fields only. Not a verified fee, total payable, currency or payment authorization.'};
+}

@@ -30,3 +30,21 @@ test('fee quotes reject mismatched amounts and provider failures',async()=>{
  await assert.rejects(quoteTransferFee(c,transfer,async()=>new Response(JSON.stringify({data:{amount:'200.00',processingFee:'1.00',totalAmountDue:'201.00'}}))));
  await assert.rejects(calculatePaymentFee(c,payment,async()=>new Response('denied',{status:403})));
 });
+
+test('alternate fee observation reports only validated numeric fields without fee inference',async()=>{
+ const {observePaymentFee}=await import('../src/fee-quotes.mjs');
+ const c={mode:'test',merchantId:'MID-test',secretKey:'ksk_test_fake',financialReads:true};
+ const input={amount:'100.00',interactionSource:'ECOMMERCE'};
+ const fetcher=async(url,opts)=>{
+  assert.equal(url,'https://test-api.kashier.io/v2/payment-fees/calculate?amount=100.00&interactionSource=ECOMMERCE');
+  assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');
+  return new Response(JSON.stringify({amount:105,originalAmount:100,private:'secret'}));
+ };
+ const r=await observePaymentFee(c,input,fetcher);
+ assert.equal(r.returnedAmount,105);assert.equal(r.returnedOriginalAmount,100);
+ assert.equal(r.quoteVerified,false);assert.equal(r.semanticsVerified,false);
+ assert.equal(Object.hasOwn(r,'fees'),false);assert.equal(Object.hasOwn(r,'currency'),false);
+ assert.ok(!JSON.stringify(r).includes('secret'));
+ await assert.rejects(observePaymentFee(c,input,async()=>new Response(JSON.stringify({amount:105,originalAmount:200}))));
+ await assert.rejects(observePaymentFee({...c,financialReads:false},input,()=>assert.fail('no network')));
+});

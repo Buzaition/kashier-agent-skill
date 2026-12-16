@@ -459,7 +459,12 @@
       "operationId": "listPaymentPages",
       "module": "Payment pages",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_payment_pages"
+      "tool": "kashier_list_sandbox_payment_pages",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator read acceptance returned successful empty payment pages list. Nonempty record validation pending."
+      }
     },
     {
       "path": "/v2/paymentPage/{id}",
@@ -858,7 +863,12 @@
       "operationId": "calculatePaymentFees",
       "module": "Fees and discounts",
       "status": "sandbox_preview",
-      "tool": "kashier_calculate_sandbox_payment_fee"
+      "tool": "kashier_calculate_sandbox_payment_fee",
+      "verification": {
+        "level": "authenticated_alternate_response_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator observed numeric amount and originalAmount equal to requested amount at 100 and 250. Fee semantics and currency not confirmed."
+      }
     },
     {
       "path": "/v2/discounts",

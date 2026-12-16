@@ -14,7 +14,8 @@ test('catalog counts distinguish documented from executable',()=>{
   assert.equal(c.sandboxVerified,0);
   assert.equal(c.offlineContractPreview,19);
   assert.equal(c.publicEndpointVerified,1);
-  assert.equal(c.authenticatedEndpointVerified,4);
+  assert.equal(c.authenticatedEndpointVerified,5);
+  assert.equal(c.authenticatedAlternateResponseObserved,1);
   assert.equal(c.productionEnabled,0);
 });
 test('inventory is pinned to the checked-in Git blob, normalizing Windows line endings',()=>{

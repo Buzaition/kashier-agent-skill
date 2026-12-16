@@ -69,3 +69,7 @@ Operator reported 35/35 tests passing. Product list returned body array instead 
 ## Read acceptance batch
 
 Operator confirmed 36/36 tests and successful product list with empty results. Payment fee probe found numeric amount and originalAmount only; meanings remain unverified and the MCP fee quote remains fail-closed. Run `node --env-file=.env scripts/run-read-acceptance.mjs` to test all five merchant resource lists and two fixed synthetic fee amounts in one read-only pass. The report contains record counts and numeric fee observations only, not customer records or credentials. No inferred fee or currency. Four authenticated empty-list observations; full sandbox verification remains zero. New tests pending.
+
+## Second acceptance observations
+
+Operator confirmed 39/39 tests and successful empty payment pages list; five authenticated empty-list endpoints observed. Categories returned a data object instead of documented array. Run `node --env-file=.env scripts/probe-categories.mjs` for allowlisted nested field names/types and array lengths, no record values. Fee response at 100 and 250 had equal amount/originalAmount; fee semantics remain unverified. New read-only `kashier_observe_sandbox_payment_fee_response` exposes validated alternate numeric fields without claiming a fee or currency. The strict quote tool remains unchanged. Alternate response observation counted separately; 37 MCP tools, 40 written tests (new test pending), 30 network and 19 offline previews, no production execution.

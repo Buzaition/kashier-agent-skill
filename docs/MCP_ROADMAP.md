@@ -49,3 +49,5 @@ Phase 3E.2 local tests 31/31 passed; authenticated customers list succeeded (emp
 Diagnostic retest: 35/35 tests passed. Product list has observed body[] envelope; compatibility patch retains all identity checks. Payment fee quote has unconfirmed field names; local operator-only shape probe added, no financial value mapping guessed. Retest pending, coverage unchanged.
 
 Operator confirmed 36/36 tests and product compatibility. Payment fee shape observed: amount and originalAmount numeric; no semantic mapping confirmed. Added local read acceptance batch for five merchant lists and two synthetic fee inputs, with minimized reports. Four authenticated empty-list connections, no new API coverage or production operations. New tests pending.
+
+Operator reported 39/39 tests and five connected authenticated list endpoints; categories nested envelope unconfirmed. Fee numeric alternate response observed twice; no fee semantics inferred. Added local category shape probe and separate fee observation tool. New regression test pending. Coverage counts unchanged.

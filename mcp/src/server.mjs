@@ -15,7 +15,7 @@ import { prepareMerchantWrite } from './merchant-writes.mjs';
 
 import {financialTools,readFinancialResource} from './financial-reads.mjs';
 
-import {quoteTransferFee,calculatePaymentFee} from './fee-quotes.mjs';
+import {quoteTransferFee,calculatePaymentFee,observePaymentFee} from './fee-quotes.mjs';
 
 import {safeDiagnostic} from './diagnostics.mjs';
 
@@ -125,6 +125,11 @@ export function createServer() {
     inputSchema:z.strictObject({amount:z.string().max(12),interactionSource:z.enum(['POS','ECOMMERCE'])}),
     annotations:{readOnlyHint:true,openWorldHint:true}
   },async input=>{try{return reply(await calculatePaymentFee(config(),input));}catch(error){return diagnosticFailure('Test payment fee inquiry unavailable; verify permission and test support.',error);}});
+  server.registerTool('kashier_observe_sandbox_payment_fee_response',{
+    description:'Inspect observed alternate sandbox fee response fields without interpreting them as a fee or payable total. Read only, no payment creation.',
+    inputSchema:z.strictObject({amount:z.string().max(12),interactionSource:z.enum(['POS','ECOMMERCE'])}),
+    annotations:{readOnlyHint:true,openWorldHint:true}
+  },async input=>{try{return reply(await observePaymentFee(config(),input));}catch(error){return diagnosticFailure('Alternate fee response unavailable.',error);}});
   return server;
 }
 const handle = serveStdio(createServer);
