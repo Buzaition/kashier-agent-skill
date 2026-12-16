@@ -42,3 +42,18 @@ test('merchant and record mismatches fail closed including missing merchant',asy
   await assert.rejects(getMerchantResource(c,'products','abc',mock('/v2/products/abc',{data:{...row,_id:'different'}})));
   await assert.rejects(listMerchantResource(c,'products',{},mock('/v2/products?page=1&limit=20',{data:Array(21).fill(row)})));
 });
+
+test('observed sandbox product body envelope is accepted without weakening merchant checks',async()=>{
+ const path='/v2/products?page=1&limit=20';
+ const empty=await listMerchantResource(c,'products',{},mock(path,{body:[],pagination:{total:0,page:1,limit:20}}));
+ assert.deepEqual(empty.items,[]);
+ assert.equal(empty.pagination.total,0);
+ const nonempty=await listMerchantResource(c,'products',{},mock(path,{body:[row]}));
+ assert.equal(nonempty.items[0]._id,'abc');
+ assert.ok(!JSON.stringify(nonempty).includes('private'));
+ for(const merchantId of [undefined,'other'])
+   await assert.rejects(listMerchantResource(c,'products',{},mock(path,{body:[{...row,merchantId}]})));
+ await assert.rejects(listMerchantResource(c,'products',{},mock(path,{body:[],data:[]})));
+ await assert.rejects(listMerchantResource(c,'products',{},mock(path,{body:Array(21).fill(row)})));
+ await assert.rejects(listMerchantResource(c,'categories',{},mock('/v2/category?page=1&limit=20&sortBy=name',{body:[]})));
+});

@@ -61,3 +61,7 @@ Operator reported 27/27 tests passing and authenticated empty-list responses for
 ## Safe diagnostic follow-up
 
 Operator reported 31/31 tests passing and successful authenticated empty customer list. Products list and payment fee calculation returned generic MCP errors; root cause unknown. Safe diagnostics now expose only fixed error codes, HTTP status and allowlisted response field types for merchant reads and fee quotes. No raw provider payload, credentials, identity values or exception messages. No contract validation relaxed. Three authenticated connectivity observations, zero full record-level sandbox validations. New tests pending.
+
+## Observed sandbox contract differences
+
+Operator reported 35/35 tests passing. Product list returned body array instead of documented data array; both mutually exclusive envelopes are now supported for product lists only, with strict merchant/ID and size checks unchanged. Fee calculation returned a root amount but omitted expected fee/total/currency/channel fields; keep the quote tool fail-closed. Run `node --env-file=.env scripts/probe-payment-fee.mjs` locally from mcp to inspect only top-level field names and types (review/redact names before sharing). No raw response values or credentials printed. Neither endpoint is marked verified pending successful retest. New regression test pending.

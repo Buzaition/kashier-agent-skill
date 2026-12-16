@@ -116,7 +116,14 @@ export async function listMerchantResource(c,kind,{page=1}={},fetcher=fetch){
   const q=new URLSearchParams({page:String(page),limit:'20'});
   if(kind==='categories')q.set('sortBy','name');
   const response=await getJson(d.path+'?'+q,c.secretKey,fetcher);
-  const raw=kind==='customers'?response?.body?.customers:response?.[d.listKey];
+  let raw=kind==='customers'?response?.body?.customers:response?.[d.listKey];
+  // Observed on the test API: product lists return body[] instead of documented data[].
+  // Accept only the two known, mutually exclusive envelopes; all row checks remain.
+  if(kind==='products'&&response?.body!==undefined){
+    if(response.data!==undefined||!Array.isArray(response.body))
+      throw new SafeDiagnostic('RESPONSE_SHAPE',{shape:responseShape(response)});
+    raw=response.body;
+  }
   if(!Array.isArray(raw))throw new SafeDiagnostic('RESPONSE_SHAPE',{shape:responseShape(response)});
   if(raw.length>20)throw new SafeDiagnostic('PAGE_LIMIT');
   const items=raw.map(row=>sanitized(c,d,row));
