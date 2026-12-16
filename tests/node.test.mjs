@@ -56,3 +56,5 @@ import '../mcp/test/session-statistics.test.mjs';
 import '../mcp/test/payment-verification.test.mjs';
 
 import '../mcp/test/session-lifecycle.test.mjs';
+
+import '../mcp/test/lifecycle-acceptance.test.mjs';

@@ -31,3 +31,8 @@ test('lifecycle default denies and preview refuses non synthetic orders before n
  await assert.rejects(prepareAbandon(c,{...input,execute:true},never));
  assert.equal(additionalSessionContracts().routes.length,2);assert.equal(additionalSessionContracts().executionEnabled,false);
 });
+
+test('lifecycle acceptance catalog records mixed sandbox outcomes without claiming full verification',()=>{
+ const r=additionalSessionContracts();assert.equal(r.routes[0].acceptance,'partial_authenticated_record_observed');
+ assert.equal(r.routes[0].observations.paidSession,'HTTP_400_CAUSE_UNKNOWN');assert.equal(r.providerVerified,false);
+});
