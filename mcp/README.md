@@ -77,3 +77,7 @@ Operator confirmed 39/39 tests and successful empty payment pages list; five aut
 ## Category list compatibility
 
 Operator reported 40/40 tests and observed category list data.docs array with nested pagination (empty). Support this envelope only for categories alongside the documented data array. Identity and page limits remain mandatory; ambiguous envelopes are rejected. Retest required; do not count category list as verified until normalized result succeeds. One new regression test pending. No permission changes, new network operations or production execution.
+
+## Phase 4A — extended reads
+
+Operator confirmed 41/41 tests and all five merchant lists returning successful empty responses. Six authenticated list endpoints observed. Added eight fixed test GET tools: installment banks and plans (no secret header, configured merchant only), webhook event catalog, discount names, payout schedulers list/detail, transfer batch list and transfer lookup by merchant transfer ID. Payout record identity checks remain strict even where documented responses omit merchantId; actual responses may fail closed. Discount list uses provider key scope rather than independent merchant identity verification. No cross-mode webhook configurations or payout execution exposed. 45 MCP tools, 45 written tests (4 new pending), 38 network previews, 19 offline previews, 102 pending. Actual extended endpoints unverified.

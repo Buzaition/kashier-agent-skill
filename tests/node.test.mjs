@@ -42,3 +42,5 @@ import '../mcp/test/fee-quotes.test.mjs';
 import '../mcp/test/diagnostics.test.mjs';
 
 import '../mcp/test/read-acceptance.test.mjs';
+
+import '../mcp/test/extended-reads.test.mjs';

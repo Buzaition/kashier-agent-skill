@@ -151,14 +151,16 @@
       "method": "GET",
       "operationId": "getInstallmentBanks",
       "module": "Installments",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_installment_banks"
     },
     {
       "path": "/merchant/installments/plans",
       "method": "GET",
       "operationId": "getInstallmentPlans",
       "module": "Installments",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_installment_plans"
     },
     {
       "path": "/v2/account",
@@ -544,14 +546,16 @@
       "method": "GET",
       "operationId": "listPayoutSchedulers",
       "module": "Payouts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_payout_schedulers"
     },
     {
       "path": "/v2/transfers/schedulers/{schedulerId}",
       "method": "GET",
       "operationId": "getPayoutScheduler",
       "module": "Payouts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_payout_scheduler"
     },
     {
       "path": "/v2/transfers/schedulers/single",
@@ -565,7 +569,8 @@
       "method": "GET",
       "operationId": "listTransferBatches",
       "module": "Payouts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_transfer_batches"
     },
     {
       "path": "/v2/transfers/batch/{batchId}",
@@ -579,7 +584,8 @@
       "method": "GET",
       "operationId": "getTransferByMerchantTransferId",
       "module": "Payouts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_transfer_by_merchant_id"
     },
     {
       "path": "/v3/cards/tokens",
@@ -875,7 +881,8 @@
       "method": "GET",
       "operationId": "listDiscountNames",
       "module": "Fees and discounts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_discounts"
     },
     {
       "path": "/v3/payment/instant-settlements/instant/eligible-transactions",
@@ -1104,7 +1111,12 @@
       "operationId": "listCategories",
       "module": "Categories",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_categories"
+      "tool": "kashier_list_sandbox_categories",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator acceptance returned successful empty categories list after nested data.docs compatibility. Nonempty records pending."
+      }
     },
     {
       "path": "/v2/category",
@@ -1157,7 +1169,8 @@
       "method": "GET",
       "operationId": "listWebhookEvents",
       "module": "Webhooks",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_webhook_events"
     },
     {
       "path": "/v2/webhooks/{webhookId}",

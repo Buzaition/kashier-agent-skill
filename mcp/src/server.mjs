@@ -19,6 +19,8 @@ import {quoteTransferFee,calculatePaymentFee,observePaymentFee} from './fee-quot
 
 import {safeDiagnostic} from './diagnostics.mjs';
 
+import {extendedTools,readExtended} from './extended-reads.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -130,6 +132,17 @@ export function createServer() {
     inputSchema:z.strictObject({amount:z.string().max(12),interactionSource:z.enum(['POS','ECOMMERCE'])}),
     annotations:{readOnlyHint:true,openWorldHint:true}
   },async input=>{try{return reply(await observePaymentFee(config(),input));}catch(error){return diagnosticFailure('Alternate fee response unavailable.',error);}});
+  for(const t of extendedTools){
+    const schema=t.kind==='banks'?z.strictObject({amount:z.string().max(12)}):
+      t.kind==='plans'?z.strictObject({amount:z.string().max(12),currency:z.enum(['EGP','USD','EUR','GBP']),fiId:z.string().max(128)}):
+      t.kind==='list'?z.strictObject({page:z.number().int().min(1).max(1000).optional()}):
+      t.kind==='detail'?z.strictObject({id:z.string().max(128)}):z.strictObject({});
+    server.registerTool(t.name,{description:'Test-only read: '+t.operation+'. No payment or payout execution. Provider contract verification pending.',
+      inputSchema:schema,annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
+        try{return reply(await readExtended(config(),t.operation,input));}
+        catch(error){return diagnosticFailure('Extended test read unavailable or contract unconfirmed.',error);}
+      });
+  }
   return server;
 }
 const handle = serveStdio(createServer);
