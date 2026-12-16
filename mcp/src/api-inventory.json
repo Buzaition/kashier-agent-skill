@@ -40,7 +40,8 @@
       "method": "GET",
       "operationId": "getTransactionDetails",
       "module": "Transactions",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_transaction"
     },
     {
       "path": "/v3/payment/orders",
@@ -502,7 +503,8 @@
       "method": "GET",
       "operationId": "listPaymentPagePayments",
       "module": "Payment pages",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_payment_page_payments"
     },
     {
       "path": "/v2/paymentPage/share",
@@ -516,7 +518,8 @@
       "method": "GET",
       "operationId": "getPaymentPagePayment",
       "module": "Payment pages",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_payment_page_payment"
     },
     {
       "path": "/v2/paymentPage/export",
@@ -899,7 +902,8 @@
       "method": "GET",
       "operationId": "listEligibleInstantSettlementTransactions",
       "module": "Instant settlement",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_eligible_settlement_transactions"
     },
     {
       "path": "/v3/payment/instant-settlements/instant/suggestions",
@@ -943,7 +947,8 @@
       "method": "GET",
       "operationId": "listInstantSettlementRequestTransactions",
       "module": "Instant settlement",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_settlement_request_transactions"
     },
     {
       "path": "/v3/payment/pos/messages/{serialNo}",
@@ -1182,9 +1187,9 @@
       "status": "sandbox_preview",
       "tool": "kashier_list_sandbox_webhook_events",
       "verification": {
-        "level": "sandbox_row_contract_mismatch_observed",
+        "level": "authenticated_catalog_observed",
         "date": "2026-12-16",
-        "evidence": "Operator retest after body envelope compatibility still failed response validation on object. Exact field mapping pending."
+        "evidence": "Operator MCP returned 11 event records, including session_expired and session_abandoned. Catalog read only; delivery or event semantics not validated."
       }
     },
     {

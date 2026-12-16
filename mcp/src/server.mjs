@@ -21,6 +21,8 @@ import {safeDiagnostic} from './diagnostics.mjs';
 
 import {extendedTools,readExtended} from './extended-reads.mjs';
 
+import {reconciliationTools,readReconciliation} from './reconciliation-reads.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -142,6 +144,17 @@ export function createServer() {
         try{return reply(await readExtended(config(),t.operation,input));}
         catch(error){return diagnosticFailure('Extended test read unavailable or contract unconfirmed.',error);}
       });
+  }
+  for(const t of reconciliationTools){
+    const identifier=z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
+    const page=z.number().int().min(1).max(1000).optional();
+    const schema=t.kind==='eligible'?z.strictObject({page}):
+      ['pageList','requestList'].includes(t.kind)?z.strictObject({id:identifier,page}):z.strictObject({id:identifier});
+    server.registerTool(t.name,{description:'Read minimized test reconciliation data: '+t.operation+'. Not authorization for fulfillment or settlement.',
+      inputSchema:schema,annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
+      try{return reply(await readReconciliation(config(),t.operation,input));}
+      catch(error){return diagnosticFailure('Test reconciliation read unavailable or identity unverified.',error);}
+    });
   }
   return server;
 }

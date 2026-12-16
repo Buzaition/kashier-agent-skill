@@ -61,3 +61,5 @@ Phase 4A: operator confirmed 45/45 tests; discount list connected (empty), webho
 47/47 tests passed per operator. Webhook catalog still rejects event object; bounded local shape probe added without changing event parser. Two probe tests pending; no new API operations or production access.
 
 49/49 tests passed. Webhook probe returned 11 well-shaped records, including two with unknown literals. Catalog parser now accepts bounded descriptive identifiers instead of hard-coding two resource families. No mutation authorization changes. New regression test and actual MCP retest pending.
+
+Phase 4B: 50/50 tests and 11 webhook catalog records confirmed by operator. Added five read-only reconciliation endpoints; strict tenant checks, no financial actions. 43 network and 19 offline previews, 97 pending; eight authenticated endpoint observations. Four new tests and actual calls pending. Session list/statistics response contracts unspecified; defer pending probe.

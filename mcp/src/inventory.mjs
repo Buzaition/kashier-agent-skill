@@ -9,7 +9,7 @@ export function coverage() {
     if (op.status === 'sandbox_preview') sandboxPreview++;
     if (op.status === 'offline_contract_preview') offlineContractPreview++;
     if (op.verification?.level === 'public_test_origin_observed') publicEndpointVerified++;
-    if (op.verification?.level === 'authenticated_empty_list_observed') authenticatedEndpointVerified++;
+    if (['authenticated_empty_list_observed','authenticated_catalog_observed'].includes(op.verification?.level)) authenticatedEndpointVerified++;
     if (op.verification?.level === 'authenticated_alternate_response_observed') authenticatedAlternateResponseObserved++;
   }
   return {source:inventory.source,gitBlob:inventory.gitBlob,apiVersion:inventory.apiVersion,
