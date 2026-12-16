@@ -62,3 +62,41 @@ test('review diagnostics distinguish refund totals, state and expected transacti
  assert.deepEqual(refund.reviewReasons,['REFUND_STATUS_MISMATCH','REFUND_TRANSACTION_OR_AMOUNT_MISMATCH']);
  const ok=await verifyPayment(c,input,mock());assert.deepEqual(ok.reviewReasons,[]);assert.deepEqual(ok.blockingActivities,[]);
 });
+
+const authenticationRows=[
+ {transactionId:'AUTH1',operation:'3dsecure_verify',status:'SUCCESS'},
+ {transactionId:'AUTH2',operation:'authenticate_payer',status:'PENDING'},
+ {transactionId:'AUTH3',operation:'3dsecure_process_acs_result',status:'SUCCESS'}
+];
+test('observed three-stage 3DS challenge is separated from a verified single capture',async()=>{
+ const r=await verifyPayment(c,input,mock(session,{...order,transactions:[...authenticationRows,capture]}));
+ assert.equal(r.authenticationPattern,'OBSERVED_3DS_CHALLENGE_COMPLETED');
+ assert.equal(r.providerCaptureVerified,true);assert.equal(r.requiresReview,false);
+ assert.deepEqual(r.reviewReasons,[]);assert.deepEqual(r.blockingActivities,[]);
+ assert.equal(r.fulfillmentVerified,false);assert.equal(r.financialExecutionEnabled,false);
+});
+test('incomplete or ambiguous authentication patterns do not bypass review',async()=>{
+ for(const rows of [
+  authenticationRows.slice(0,2),
+  [authenticationRows[1],authenticationRows[2]],
+  [authenticationRows[0],authenticationRows[1],{...authenticationRows[2],status:'PENDING'}],
+  [...authenticationRows,{...authenticationRows[1],transactionId:'AUTH4'}]
+ ]){
+  const r=await verifyPayment(c,input,mock(session,{...order,transactions:[...rows,capture]}));
+  assert.equal(r.providerCaptureVerified,false);assert.equal(r.requiresReview,true);
+ }
+ await assert.rejects(verifyPayment(c,input,mock(session,{...order,transactions:[authenticationRows[0],authenticationRows[1],{...authenticationRows[2],transactionId:'AUTH2'},capture]})));
+});
+test('completed authentication cannot override financial blockers or refund checks',async()=>{
+ for(const extra of [{...capture,transactionId:'TX2',status:'PENDING'},{...capture,transactionId:'TX2',operation:'authorize'},{...capture,transactionId:'TX2'}]){
+  const r=await verifyPayment(c,input,mock(session,{...order,transactions:[...authenticationRows,capture,extra]}));
+  assert.equal(r.providerCaptureVerified,false);
+ }
+ const pending=await verifyPayment(c,input,mock({...session,status:'PENDING'},{...order,transactions:[...authenticationRows,capture]}));
+ assert.equal(pending.providerCaptureVerified,false);
+ const refund={transactionId:'R1',operation:'partial_refund',status:'SUCCESS',amount:40,currency:'EGP'};
+ const i={...input,refundTransactionId:'R1',refundAmount:'40.00'};
+ const s={...session,status:'PARTIALLY_REFUNDED'},o={...order,status:'PARTIALLY_REFUNDED',totalRefundedAmount:40,transactions:[...authenticationRows,capture,refund]};
+ assert.equal((await verifyRefund(c,i,mock(s,o))).providerRefundVerified,true);
+ assert.equal((await verifyRefund(c,i,mock(s,{...o,totalRefundedAmount:41}))).providerRefundVerified,false);
+});

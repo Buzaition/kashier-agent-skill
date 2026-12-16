@@ -55,11 +55,22 @@ async function evidence(c,input,refund,fetcher){
  if(!Array.isArray(o.transactions)||o.transactions.length>100)shape(o);
  const totalRefunded=minorUnits(o.totalRefundedAmount);
  if(totalRefunded===null||totalRefunded>expected)shape(o);
+ // Observed sandbox 3DS challenge sequence: one verify SUCCESS, one
+ // authenticate_payer PENDING, one ACS result SUCCESS. Authentication
+ // activities are not captures. Accept this narrow pattern only; final
+ // payment/refund evidence must still pass every financial check below.
+ const authOps=new Set(['3dsecure_verify','authenticate_payer','3dsecure_process_acs_result']);
+ const authRows=o.transactions.filter(t=>obj(t)&&authOps.has(t.operation));
+ const countAuth=(operation,status)=>authRows.filter(t=>t.operation===operation&&t.status===status).length;
+ const observedAuthPattern=authRows.length===3&&
+  countAuth('3dsecure_verify','SUCCESS')===1&&
+  countAuth('authenticate_payer','PENDING')===1&&
+  countAuth('3dsecure_process_acs_result','SUCCESS')===1;
  const captures=[],refunds=[],seen=new Set();
  let otherActivity=false,pendingActivity=false;
  const blockingActivities=[];
  // Expose only fixed known operation/status labels, never arbitrary provider strings.
- const knownOperations=new Set(['pay','refund','partial_refund','authorize','capture','void','reversal','3dsecure_verify','3dsecure','authenticate','authentication']);
+ const knownOperations=new Set(['pay','refund','partial_refund','authorize','capture','void','reversal','3dsecure_verify','3dsecure','authenticate','authentication','authenticate_payer','3dsecure_process_acs_result']);
  const knownStatuses=new Set(['SUCCESS','FAILURE','PENDING','CREATED','INITIATED','AUTHORIZED','CAPTURED','EXPIRED','CANCELLED','VOIDED','REJECTED','FAILED']);
  const describe=(t,reason)=>({operation:knownOperations.has(t.operation)?t.operation:'OTHER',status:knownStatuses.has(t.status)?t.status:'OTHER',reason});
  for(const t of o.transactions){
@@ -67,6 +78,7 @@ async function evidence(c,input,refund,fetcher){
   if(t.operation==='3dsecure_verify')continue;
   if(!id(t.transactionId)||seen.has(t.transactionId)||!state(t.status))mismatch();
   seen.add(t.transactionId);
+  if(observedAuthPattern&&(t.operation==='authenticate_payer'||t.operation==='3dsecure_process_acs_result'))continue;
   if(t.status==='FAILURE')continue;
   if(t.status!=='SUCCESS'){pendingActivity=true;blockingActivities.push(describe(t,'UNRESOLVED_STATUS'));continue;}
   if(!['pay','refund','partial_refund'].includes(t.operation)){otherActivity=true;blockingActivities.push(describe(t,'UNSUPPORTED_SUCCESS_OPERATION'));continue;}
@@ -82,7 +94,7 @@ async function evidence(c,input,refund,fetcher){
  if(otherActivity)reviewReasons.push('OTHER_SUCCESS_ACTIVITY');
  if(pendingActivity)reviewReasons.push('UNRESOLVED_ACTIVITY');
  if(refunded!==totalRefunded)reviewReasons.push('REFUND_TOTAL_MISMATCH');
- const base={...safety,reviewReasons,blockingActivities,activityCounts:{transactions:o.transactions.length,successfulPayments:captures.length,successfulRefunds:refunds.length},sessionId:s.sessionId,merchantOrderId:s.merchantOrderId,orderId:s.orderId,sessionStatus:s.status,
+ const base={...safety,authenticationPattern:observedAuthPattern?'OBSERVED_3DS_CHALLENGE_COMPLETED':'NOT_MATCHED',reviewReasons,blockingActivities,activityCounts:{transactions:o.transactions.length,successfulPayments:captures.length,successfulRefunds:refunds.length},sessionId:s.sessionId,merchantOrderId:s.merchantOrderId,orderId:s.orderId,sessionStatus:s.status,
   orderStatus:state(o.status)?o.status:null,currency:s.currency,expectedAmount:decimal(expected),providerReportedRefunded:decimal(totalRefunded),
   captureTransactionId:capture?.transactionId??null,requiresReview:!consistent};
  if(!refund){

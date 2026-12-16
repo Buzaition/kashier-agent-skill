@@ -73,3 +73,5 @@ Phase 4D acceptance: operator confirmed 61/61 tests, four nonempty session recor
 Phase 5A: 63/63 tests passed per operator. Terminal and six-field partial statistics accepted. Added three evidence tools, targeted refund offline preview and strict missing-merchant rejection. Seven new tests pending (70 written); 62 tools; 12 authenticated endpoint observations. Additional session lifecycle GET/PATCH reference routes unverified and excluded from pinned inventory. No new financial execution.
 
 70/70 tests passed per operator. Session inspection and exact order read connected; capture consistency still requires review. Added redacted reason codes and blocker counts, no acceptance predicate relaxed. 72 tests written (2 pending), 14 authenticated endpoint observations, 3 nonempty merchant record-read endpoints. No new operations or financial execution.
+
+Phase 5A: 72/72 tests passed; observed 3DS challenge history explains false review. Narrow observed authentication-pattern compatibility added, all financial predicates retained. Three new regression tests pending (75 written); real capture verification retest required. No new execution or coverage claims.
