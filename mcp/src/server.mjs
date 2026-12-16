@@ -39,6 +39,8 @@ import {settlementTools,readSettlementReporting} from './settlement-reporting.mj
 
 import {balanceTools,readBalanceReporting} from './balance-reporting.mjs';
 
+import {webhookReadTools,readWebhookMetadata} from './webhook-reads.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -226,6 +228,12 @@ export function createServer() {
     const inputSchema=t.kind==='search'?z.strictObject({query:z.string().max(80)}):t.kind==='overview'?z.strictObject({accountId}):z.strictObject({accountId,page:z.number().int().min(1).max(1000).optional()});
     server.registerTool(t.name,{description:'Test-only account reporting: '+t.operation+'. Requires financial read opt-in. No payouts, exports or inferred balances.',inputSchema,annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
       try{return reply(await readBalanceReporting(config(),t.operation,input));}catch(error){return diagnosticFailure('Test account reporting unavailable or ownership unverified.',error);}
+    });
+  }
+  for(const t of webhookReadTools){
+    const inputSchema=t.kind==='list'?z.strictObject({}):z.strictObject({resourceId:z.string().regex(/^[A-Za-z0-9_-]{1,128}$/)});
+    server.registerTool(t.name,{description:'Test-only webhook metadata: '+t.operation+'. Mixed provider modes filtered; no URLs, headers, payloads, resend or mutation.',inputSchema,annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
+      try{return reply(await readWebhookMetadata(config(),t.operation,input));}catch(error){return diagnosticFailure('Test webhook metadata unavailable or ownership unverified.',error);}
     });
   }
   return server;

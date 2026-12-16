@@ -696,7 +696,8 @@
       "operationId": "searchBalanceAccounts",
       "module": "Balance and accounts",
       "status": "sandbox_preview",
-      "tool": "kashier_search_sandbox_balance_accounts"
+      "tool": "kashier_search_sandbox_balance_accounts",
+      "acceptanceNote": "Operator test returned HTTP 403; cause unknown. No authenticated success or permission escalation."
     },
     {
       "path": "/v2/account/payoutMethod",
@@ -1232,7 +1233,8 @@
       "method": "GET",
       "operationId": "listWebhooks",
       "module": "Webhooks",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_webhooks"
     },
     {
       "path": "/v2/webhooks",
@@ -1273,14 +1275,16 @@
       "method": "GET",
       "operationId": "getWebhookRecordsForTransaction",
       "module": "Webhooks",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_transaction_webhook_records"
     },
     {
       "path": "/v2/webhooks/records/transfer/{transferId}",
       "method": "GET",
       "operationId": "getWebhookRecordsForTransfer",
       "module": "Webhooks",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_transfer_webhook_records"
     },
     {
       "path": "/v2/webhooks/records/{recordId}/resend",
