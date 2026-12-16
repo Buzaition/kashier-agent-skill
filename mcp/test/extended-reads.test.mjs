@@ -51,7 +51,7 @@ test('webhook event catalog accepts observed body envelope and rejects ambiguous
  const r=await readExtended(c,'listWebhookEvents',{},mock(path,{body:[e]}));
  assert.deepEqual(r.items,[{value:'pay',label:'Payment',resource:'transaction'}]);
  assert.ok(!JSON.stringify(r).includes('private'));
- for(const body of [{body:[],data:[]},{body:{}},{body:[{...e,resource:'unknown'}]},{body:[{...e,label:123}]},{body:Array(101).fill(e)}])
+ for(const body of [{body:[],data:[]},{body:{}},{body:[{...e,resource:'https://example.com'}]},{body:[{...e,label:123}]},{body:Array(101).fill(e)}])
    await assert.rejects(readExtended(c,'listWebhookEvents',{},mock(path,body)));
 });
 test('installment 404 is surfaced without retry or production fallback',async()=>{
@@ -62,4 +62,14 @@ test('installment 404 is surfaced without retry or production fallback',async()=
   return new Response('not found',{status:404});
  }),e=>e.code==='HTTP_ERROR'&&e.status===404);
  assert.equal(calls,1);
+});
+
+test('catalog tolerates new event and resource identifiers without assigning financial semantics',async()=>{
+ const path='/v2/webhooks/events';
+ const entries=[{value:'pay',label:'Payment',resource:'transaction'},{value:'IN TRANSIT',label:'In transit',resource:'transfer'},{value:'future.event',label:'New event',resource:'future resource'}];
+ const r=await readExtended(c,'listWebhookEvents',{},mock(path,{body:entries}));
+ assert.deepEqual(r.items,entries);
+ assert.equal(r.financialExecutionEnabled,false);
+ for(const patch of [{value:'pay\nrefund'},{resource:'<script>'},{value:'a'.repeat(129)},{label:''},{label:'bad\nlabel'},{resource:123},{value:' pay'}])
+   await assert.rejects(readExtended(c,'listWebhookEvents',{},mock(path,{body:[{...entries[0],...patch}]})));
 });

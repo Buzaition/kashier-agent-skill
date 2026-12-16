@@ -69,7 +69,11 @@ export async function readExtended(c,operation,input={},fetcher=fetch){
   // Observed sandbox envelope: body[], in addition to the documented root array.
   const events=Array.isArray(raw)?raw:obj(raw)&&raw.data===undefined&&Array.isArray(raw.body)?raw.body:shape(raw);
   return {...base,items:rows(events,100).map(v=>{
-   requireFields(v,['value','label','resource']);if(typeof v.label!=='string'||!['transaction','transfer'].includes(v.resource)||!id(v.value))shape(v);
+   requireFields(v,['value','label','resource']);
+   // Catalog metadata is descriptive, not an authorization allowlist.
+   // Preserve future provider identifiers literally, including case and spaces.
+   const eventToken=x=>typeof x==='string'&&x.length<=128&&/^[A-Za-z0-9][A-Za-z0-9_.: -]*$/.test(x)&&x===x.trim();
+   if(typeof v.label!=='string'||!v.label.trim()||/[\u0000-\u001f\u007f]/.test(v.label)||!eventToken(v.resource)||!eventToken(v.value))shape(v);
    return select(v,['value','label','resource']);
   })};
  }

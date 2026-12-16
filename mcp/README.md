@@ -89,3 +89,7 @@ Operator confirmed 45/45 tests and empty discount list. Webhook event catalog re
 ## Webhook row contract investigation
 
 Operator reported 47/47 tests passing. Webhook event catalog still rejects an object after body[] envelope support; individual event schema is unconfirmed. Run `node --env-file=.env scripts/probe-webhook-events.mjs` from mcp. Fixed test GET with local merchant-read opt-in; output contains allowlisted field names/types, public documented event literals only, bounded sample count and unknown field counts. No arbitrary payload values. Strict event parser unchanged pending evidence. Two new probe tests pending (49 written total). Coverage unchanged; installments remain blocked on 404.
+
+## Forward-compatible webhook event catalog
+
+Operator reported 49/49 tests and 11 catalog records with string value, label and resource fields. Nine records match known literals; two records contain undisclosed literals outside the probe allowlist. The exact unknown literals are not established. Replace the hard-coded resource family check and identifier restriction with bounded, validated descriptive catalog tokens preserving case and internal spaces. This does not authorize subscriptions, payment fulfillment, transfers or any write. Malformed records still fail closed. One new regression test pending (50 written total); actual MCP catalog acceptance pending. Coverage unchanged.

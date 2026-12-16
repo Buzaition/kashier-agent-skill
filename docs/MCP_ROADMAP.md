@@ -59,3 +59,5 @@ Phase 4A: operator confirmed 41/41 tests and category list acceptance. Added eig
 Phase 4A: operator confirmed 45/45 tests; discount list connected (empty), webhook events observed body[] envelope and patched, installment banks HTTP 404 on documented test route (cause unknown). Two regression tests pending. No new execution or coverage counts; seven authenticated list observations. Current online reference appears expanded beyond pinned inventory; reconcile a fresh spec before claiming full coverage.
 
 47/47 tests passed per operator. Webhook catalog still rejects event object; bounded local shape probe added without changing event parser. Two probe tests pending; no new API operations or production access.
+
+49/49 tests passed. Webhook probe returned 11 well-shaped records, including two with unknown literals. Catalog parser now accepts bounded descriptive identifiers instead of hard-coding two resource families. No mutation authorization changes. New regression test and actual MCP retest pending.
