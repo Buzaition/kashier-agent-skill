@@ -7,6 +7,8 @@ import { coverage, listOperations } from './inventory.mjs';
 
 import { listConstants, lookupSandboxOrder, listSandboxTransactions } from './reads.mjs';
 
+import { prepareOrderOperation } from './order-operations.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 export function createServer() {
@@ -65,6 +67,13 @@ export function createServer() {
       try{return reply(await fn(config(),order,{page}));}catch{return failure('Sandbox read failed or identity could not be verified.');}
     });
   }
+  server.registerTool('kashier_prepare_sandbox_order_operation',{
+    description:'Prepare an offline refund, capture, void or reversal request preview for a synthetic order. Never executes or authorizes a financial operation.',
+    inputSchema:z.object({operation:z.enum(['REFUND','CAPTURE','VOID','REVERSAL']),orderId:z.string().regex(/^[A-Za-z0-9_-]{1,128}$/),merchantOrderId:z.string().regex(/^mcp-test-[A-Za-z0-9_-]{1,80}$/),amount:z.string().max(12).optional(),currency:z.enum(['EGP','USD','GBP','EUR']).optional(),targetTransactionId:z.string().max(128).optional(),reason:z.string().max(200).optional()}),
+    annotations:{readOnlyHint:true,openWorldHint:false}
+  },async input=>{
+    try{return reply(prepareOrderOperation(input));}catch{return failure('Invalid operation preview input. No request was sent.');}
+  });
   return server;
 }
 const handle = serveStdio(createServer);

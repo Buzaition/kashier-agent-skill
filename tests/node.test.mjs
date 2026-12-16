@@ -28,3 +28,5 @@ import '../mcp/test/core.test.mjs';
 import '../mcp/test/inventory.test.mjs';
 
 import '../mcp/test/reads.test.mjs';
+
+import '../mcp/test/order-operations.test.mjs';

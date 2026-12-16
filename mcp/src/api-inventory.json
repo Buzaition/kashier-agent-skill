@@ -62,7 +62,8 @@
       "method": "PUT",
       "operationId": "updateOrder",
       "module": "Order operations",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_order_operation"
     },
     {
       "path": "/v3/orders",
@@ -76,28 +77,32 @@
       "method": "PUT",
       "operationId": "refundOrder",
       "module": "Order operations",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_order_operation"
     },
     {
       "path": "/v3/payment/void/{orderId}",
       "method": "PUT",
       "operationId": "voidOrder",
       "module": "Order operations",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_order_operation"
     },
     {
       "path": "/v3/payment/capture/{orderId}",
       "method": "PUT",
       "operationId": "captureOrder",
       "module": "Order operations",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_order_operation"
     },
     {
       "path": "/v3/payment/reversal/{orderId}",
       "method": "PUT",
       "operationId": "reverseOrder",
       "module": "Order operations",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_order_operation"
     },
     {
       "path": "/v3/cards/customer",
@@ -770,7 +775,12 @@
       "operationId": "listBankConstants",
       "module": "Constants",
       "status": "sandbox_preview",
-      "tool": "kashier_list_banks"
+      "tool": "kashier_list_banks",
+      "verification": {
+        "level": "public_test_origin_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator MCP Inspector output: 46 bank entries, page 1 of 25."
+      }
     },
     {
       "path": "/v2/constants/cities",

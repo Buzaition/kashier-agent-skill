@@ -10,8 +10,10 @@ test('catalog counts distinguish documented from executable',()=>{
   assert.equal(Object.keys(c.modules).length,21);
   assert.deepEqual({...c.methods},{POST:39,GET:94,PUT:16,DELETE:10});
   assert.equal(c.sandboxPreview,9);
-  assert.equal(c.pendingReview,150);
+  assert.equal(c.pendingReview,145);
   assert.equal(c.sandboxVerified,0);
+  assert.equal(c.offlineContractPreview,5);
+  assert.equal(c.publicEndpointVerified,1);
   assert.equal(c.productionEnabled,0);
 });
 test('inventory is pinned to the checked-in Git blob, normalizing Windows line endings',()=>{
