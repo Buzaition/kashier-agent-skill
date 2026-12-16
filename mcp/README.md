@@ -85,3 +85,7 @@ Operator confirmed 41/41 tests and all five merchant lists returning successful 
 ## Phase 4A compatibility follow-up
 
 Operator confirmed 45/45 tests and empty discount list. Webhook event catalog returned body[] rather than documented root array; support both exclusive forms with strict event fields and bounded size. Installment banks returned HTTP 404 on the documented sandbox route; keep route unchanged, no retries or live fallback. Official direct API guide still documents the same test endpoint (https://developers.kashier.io/docs/direct-api/installment-plans). Cause unconfirmed; separate checkout reference endpoints are not interchangeable with priced installments. Seven authenticated list observations, 47 written tests (2 pending). The pinned 159-operation inventory is unchanged in scope; current online reference includes additional operations, so a separate spec refresh is needed before claiming complete current coverage.
+
+## Webhook row contract investigation
+
+Operator reported 47/47 tests passing. Webhook event catalog still rejects an object after body[] envelope support; individual event schema is unconfirmed. Run `node --env-file=.env scripts/probe-webhook-events.mjs` from mcp. Fixed test GET with local merchant-read opt-in; output contains allowlisted field names/types, public documented event literals only, bounded sample count and unknown field counts. No arbitrary payload values. Strict event parser unchanged pending evidence. Two new probe tests pending (49 written total). Coverage unchanged; installments remain blocked on 404.

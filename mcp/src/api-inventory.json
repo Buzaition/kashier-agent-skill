@@ -1180,7 +1180,12 @@
       "operationId": "listWebhookEvents",
       "module": "Webhooks",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_webhook_events"
+      "tool": "kashier_list_sandbox_webhook_events",
+      "verification": {
+        "level": "sandbox_row_contract_mismatch_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator retest after body envelope compatibility still failed response validation on object. Exact field mapping pending."
+      }
     },
     {
       "path": "/v2/webhooks/{webhookId}",

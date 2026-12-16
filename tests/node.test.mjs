@@ -44,3 +44,5 @@ import '../mcp/test/diagnostics.test.mjs';
 import '../mcp/test/read-acceptance.test.mjs';
 
 import '../mcp/test/extended-reads.test.mjs';
+
+import '../mcp/test/webhook-probe.test.mjs';
