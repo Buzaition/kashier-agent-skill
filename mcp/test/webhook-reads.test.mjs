@@ -34,3 +34,10 @@ test('webhook metadata rejects mutations, arbitrary paths and live credentials b
  await assert.rejects(readWebhookMetadata(c,'listWebhooks',{mode:'live'},never));
  await assert.rejects(readWebhookMetadata(c,'getWebhookRecordsForTransaction',{resourceId:'../TX1'},never));
 });
+
+test('observed webhook body envelope preserves ownership checks and rejects ambiguity',async()=>{
+ const read=body=>readWebhookMetadata(c,'listWebhooks',{},mock({'/v2/webhooks':body}));
+ assert.deepEqual((await read({body:[web],success:true})).items,[{webhookId:'W1',isActive:true,events:['pay','refund','OTHER']}]);
+ assert.deepEqual((await read({body:[]})).items,[]);
+ for(const body of [{body:[web],data:[]},{body:[web],success:false},{body:[{...web,merchantId:undefined}]},{body:[{...web,merchantId:'other'}]}])await assert.rejects(read(body));
+});

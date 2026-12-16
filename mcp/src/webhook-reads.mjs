@@ -41,7 +41,10 @@ export async function readWebhookMetadata(c,operation,input={},fetcher=fetch){
  if(kind==='list'){
   const raw=await getJson('/v2/webhooks',c.secretKey,fetcher);
   const items=[],seen=new Set();
-  for(const v of rows(raw)){
+  // Observed sandbox envelope; reject ambiguous or explicitly unsuccessful responses.
+  const list=Array.isArray(raw)?raw:obj(raw)&&Array.isArray(raw.body)&&!Object.hasOwn(raw,'data')&&(!Object.hasOwn(raw,'success')||raw.success===true)?raw.body:null;
+  if(list===null)shape(raw);
+  for(const v of rows(list)){
    merchant(c,v);
    if(mode(v)==='live')continue;
    if(!id(v._id)||seen.has(v._id))mismatch();

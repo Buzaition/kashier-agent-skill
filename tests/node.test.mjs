@@ -68,3 +68,5 @@ import '../mcp/test/settlement-reporting.test.mjs';
 import '../mcp/test/balance-reporting.test.mjs';
 
 import '../mcp/test/webhook-reads.test.mjs';
+
+import '../mcp/test/webhook-parent-probe.test.mjs';
