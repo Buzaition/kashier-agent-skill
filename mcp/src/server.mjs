@@ -13,6 +13,8 @@ import { listMerchantResource, getMerchantResource } from './merchant-resources.
 
 import { prepareMerchantWrite } from './merchant-writes.mjs';
 
+import {financialTools,readFinancialResource} from './financial-reads.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 export function createServer() {
@@ -101,6 +103,13 @@ export function createServer() {
   },async input=>{
     try{return reply(prepareMerchantWrite(input));}catch{return failure('Invalid or unsupported merchant write preview. No request was sent.');}
   });
+  for(const t of financialTools){
+    server.registerTool(t.name,{
+      description:'Read minimized '+t.operation+' records for an explicitly enabled test merchant. Does not initiate transfers or settlement.',
+      inputSchema:t.list?(t.paged?z.strictObject({page:z.number().int().min(1).max(1000).optional()}):z.strictObject({})):z.strictObject({id:z.string().regex(/^[A-Za-z0-9_-]{1,128}$/)}),
+      annotations:{readOnlyHint:true,openWorldHint:true}
+    },async input=>{try{return reply(await readFinancialResource(config(),t.operation,input));}catch{return failure('Financial test read unavailable or identity could not be verified.');}});
+  }
   return server;
 }
 const handle = serveStdio(createServer);

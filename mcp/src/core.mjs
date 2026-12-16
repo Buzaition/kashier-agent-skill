@@ -10,7 +10,8 @@ export function config(env = process.env) {
     apiKey: env.KASHIER_TEST_API_KEY,
     returnUrl: env.KASHIER_TEST_RETURN_URL,
     writes: env.KASHIER_ENABLE_SANDBOX_WRITES === 'true',
-    merchantReads: env.KASHIER_ENABLE_SANDBOX_MERCHANT_READS === 'true'
+    merchantReads: env.KASHIER_ENABLE_SANDBOX_MERCHANT_READS === 'true',
+    financialReads: env.KASHIER_ENABLE_SANDBOX_FINANCIAL_READS === 'true'
   };
 }
 function validReturn(value) {
@@ -27,6 +28,7 @@ export function configurationStatus(c) {
     returnUrlConfigured: validReturn(c.returnUrl),
     sandboxWritesEnabled: c.writes === true,
     sandboxMerchantReadsEnabled: c.merchantReads === true,
+    sandboxFinancialReadsEnabled: c.financialReads === true,
     networkVerified: false };
 }
 export async function createSandboxSession(c, input, fetcher = fetch) {

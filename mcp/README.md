@@ -49,3 +49,7 @@ Ten list/get tools cover payment links, pages, customers, products and categorie
 ## Phase 3D — merchant write previews
 
 One offline tool, kashier_prepare_sandbox_merchant_write, covers 14 documented basic create/update/delete operations with restricted synthetic examples. No product delete is documented. Links are draft/suspended, pages unpublished, customers synthetic without contact details. Product updates cover name and price. No network execution or permission claim. Update and delete eligibility must be verified before implementing sandbox execution. Phase 3C operator reported 19/19 tests passing and 24 tools discovered.
+
+## Phase 3E.1 — financial read previews
+
+Nine opt-in test-origin reads cover account info, balance account list/detail, transfer list/detail, beneficiary list/detail and instant settlement request list/detail. Set KASHIER_ENABLE_SANDBOX_FINANCIAL_READS=true privately only for a verified test account. No recipient names, account numbers, payout credentials or raw response bodies are returned. Actual sandbox availability for these modules is unverified; standard settlement reporting is live-only according to the pinned spec and remains disabled. No financial execution. Phase 3D operator reported 23/23 tests and successful offline payment-link invocation. Current inventory: 28 network previews, 19 offline previews, 112 pending; one public endpoint verified, zero authenticated sandbox verification.

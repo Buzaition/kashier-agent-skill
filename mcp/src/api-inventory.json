@@ -165,21 +165,24 @@
       "method": "GET",
       "operationId": "getAccountInfo",
       "module": "Payouts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_account_info"
     },
     {
       "path": "/v2/transfers",
       "method": "GET",
       "operationId": "listTransfers",
       "module": "Payouts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_transfers"
     },
     {
       "path": "/v2/transfers/{transferId}",
       "method": "GET",
       "operationId": "getTransferDetails",
       "module": "Payouts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_transfer"
     },
     {
       "path": "/v2/transfers/fee-inquiry",
@@ -207,7 +210,8 @@
       "method": "GET",
       "operationId": "listBeneficiaries",
       "module": "Beneficiaries",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_beneficiaries"
     },
     {
       "path": "/v2/parties",
@@ -221,7 +225,8 @@
       "method": "GET",
       "operationId": "getBeneficiary",
       "module": "Beneficiaries",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_beneficiary"
     },
     {
       "path": "/v2/parties/{id}",
@@ -572,7 +577,8 @@
       "method": "GET",
       "operationId": "listBalanceAccountsOverview",
       "module": "Balance and accounts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_balance_accounts"
     },
     {
       "path": "/v2/account/overview/{accountId}",
@@ -600,7 +606,8 @@
       "method": "GET",
       "operationId": "getBalanceAccountDetails",
       "module": "Balance and accounts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_balance_account"
     },
     {
       "path": "/v2/account/{accountId}/records",
@@ -876,14 +883,16 @@
       "method": "GET",
       "operationId": "listInstantSettlementRequests",
       "module": "Instant settlement",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_instant_settlements"
     },
     {
       "path": "/v3/payment/instant-settlements/instant-requests/{id}",
       "method": "GET",
       "operationId": "getInstantSettlementRequest",
       "module": "Instant settlement",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_instant_settlement"
     },
     {
       "path": "/v3/payment/instant-settlements/instant-requests/{id}/transactions",
