@@ -19,6 +19,8 @@ The server communicates over stdin/stdout; it is not a web server. Use an MCP cl
 - kashier_config_status: presence checks only, no connectivity verification.
 - kashier_api_docs: official reference links.
 - kashier_create_sandbox_session: synthetic customer; opt-in via KASHIER_ENABLE_SANDBOX_WRITES=true, unique mcp-test- reference, test key and configured HTTPS return URL. No automatic retry. Check portal after ambiguous failure.
+- kashier_api_coverage: offline inventory summary.
+- kashier_list_api_operations: offline searchable and paginated catalog.
 - kashier_get_sandbox_session: test status only, checks merchant and session identity before returning a minimized result.
 
 No test credentials are required for mock tests. Real sandbox requests have not been verified. No production readiness claim. Existing skill and examples remain available.
@@ -26,8 +28,8 @@ No test credentials are required for mock tests. Real sandbox requests have not 
 ## Contract sources
 
 https://developers.kashier.io/docs/api-reference/payment-sessions/createPaymentSession
-https://developers.kashier.io/docs/api-reference/payment-sessions/getPaymentSessionById
+https://developers.kashier.io/docs/api-reference/payment-sessions/getPaymentSession
 https://developers.kashier.io/docs/get-started/secret-keys
 https://developers.kashier.io/openapi.yaml
 
-Full OpenAPI content could not be retrieved during this change; endpoint contracts must be reviewed against a pinned copy before expansion. See ../docs/MCP_ROADMAP.md.
+The pinned v3 specification is now inventoried: 159 operations, 132 paths, 21 modules. Two sandbox prototypes; zero real sandbox verifications. The remaining 157 operations are pending review. The inventory is metadata only, not an arbitrary HTTP executor. The pinned specification declares a proprietary license; confirm redistribution rights before public distribution. See ../docs/MCP_ROADMAP.md.

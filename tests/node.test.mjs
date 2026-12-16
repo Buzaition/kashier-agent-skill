@@ -24,3 +24,5 @@ test('live blocked',async()=>assert.rejects(createSession({mode:'live',secretKey
 
 // Include dependency-free MCP core tests in the existing Node CI entrypoint.
 import '../mcp/test/core.test.mjs';
+
+import '../mcp/test/inventory.test.mjs';

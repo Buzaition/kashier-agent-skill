@@ -36,11 +36,13 @@ test('sandbox session uses fixed test origin, synthetic customer and no retries'
 });
 test('lookup returns only permitted fields and fails closed for merchant mismatch',async()=>{
   const f=async(url,opts)=>{
-    assert.equal(url,'https://test-api.kashier.io/v3/payment/sessions/session-1');
+    assert.equal(url,'https://test-api.kashier.io/v3/payment/sessions/session-1/payment');
     assert.equal(opts.redirect,'error');
-    return new Response(JSON.stringify({_id:'session-1',merchantId:c.merchantId,status:'CREATED',customer:{email:'private@example.com'}}));
+    assert.equal(opts.headers.Authorization,c.secretKey);
+    return new Response(JSON.stringify({message:'success',data:{sessionId:'session-1',merchantId:c.merchantId,status:'CREATED',customer:{email:'private@example.com'}}}));
   };
   assert.deepEqual(await getSandboxSession(c,'session-1',f),{sessionId:'session-1',status:'CREATED',mode:'test',fulfillmentVerified:false});
   await assert.rejects(getSandboxSession({...c,merchantId:'other'},'session-1',f));
   await assert.rejects(getSandboxSession(c,'../other',f));
+  await assert.rejects(getSandboxSession({...c,secretKey:'ksk_live_fake'},'session-1',()=>assert.fail('network forbidden')));
 });

@@ -2,7 +2,7 @@
 
 Preserve the community-maintained agent skill and add a separate executable MCP package. This repository is public: no merchant secrets, production records, or actual customer information may enter it.
 
-## Gate 0: API inventory (incomplete)
+## Gate 0: API inventory (enumeration complete; contract review pending)
 
 Acquire the official OpenAPI file from https://developers.kashier.io/openapi.yaml, pin its SHA-256 and version, resolve references, enumerate every operation, and classify each as read, sandbox write, live write, sensitive or unsupported. Record exact server origin, auth scheme, input/output schema, required merchant role, test availability and source. Do not auto-expose raw endpoint execution. Coverage = accounted-for documented operations / total documented operations, with implemented and sandbox-verified counts reported separately.
 
@@ -30,4 +30,4 @@ Bundle existing skill with verified MCP manifest for Codex, Claude Code and othe
 
 ## Current blockers
 
-Full OpenAPI snapshot unavailable during initial implementation, no real merchant sandbox credentials provided, no live calls performed. All non-preview modules are planned, not implemented.
+Pinned OpenAPI v3 snapshot now enumerated: 159 operations, 132 paths, 21 modules. Git blob e0e1aa4eb6dbe4832b0c442c4e6403a103a92752. Two sandbox previews, 157 pending review, zero sandbox-verified and zero production-enabled. Authentication/schema/risk review of remaining operations is incomplete. GET is not proof of read-only behavior (e.g. save-import and export operations). The source declares a proprietary license: verify redistribution permission. No real sandbox credentials provided, no live calls performed. All non-preview operations remain unimplemented.

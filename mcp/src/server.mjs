@@ -3,6 +3,8 @@ import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import * as z from 'zod/v4';
 import { config, configurationStatus, createSandboxSession, getSandboxSession, docs } from './core.mjs';
 
+import { coverage, listOperations } from './inventory.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 export function createServer() {
@@ -31,6 +33,15 @@ export function createServer() {
     try { return reply(await getSandboxSession(config(),sessionId)); }
     catch { return failure('Sandbox lookup failed or session identity could not be verified.'); }
   });
+  server.registerTool('kashier_api_coverage',{
+    description:'Summarize the pinned public API operation inventory; coverage is not sandbox verification.',
+    inputSchema:z.object({}),annotations:{readOnlyHint:true,openWorldHint:false}
+  },async()=>reply(coverage()));
+  server.registerTool('kashier_list_api_operations',{
+    description:'Browse documented operation metadata offline. Listing is not permission to execute an operation.',
+    inputSchema:z.object({module:z.string().max(80).optional(),query:z.string().max(100).optional(),page:z.number().int().min(1).max(1000).optional()}),
+    annotations:{readOnlyHint:true,openWorldHint:false}
+  },async input=>reply(listOperations(input)));
   return server;
 }
 const handle = serveStdio(createServer);

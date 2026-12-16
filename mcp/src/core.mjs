@@ -44,13 +44,13 @@ export async function createSandboxSession(c, input, fetcher = fetch) {
   }, fetcher);
 }
 export async function getSandboxSession(c, id, fetcher = fetch) {
-  if (c.mode !== 'test' || !c.merchantId) throw Error('Test merchant configuration required');
+  if (c.mode !== 'test' || !c.merchantId || !configurationStatus(c).testSecretConfigured) throw Error('Test merchant configuration required');
   if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(id)) throw Error('Invalid session ID');
-  const res = await fetcher(origin + '/v3/payment/sessions/' + encodeURIComponent(id),
-    {method:'GET',redirect:'error',signal:AbortSignal.timeout(15000)});
+  const res = await fetcher(origin + '/v3/payment/sessions/' + encodeURIComponent(id) + '/payment',
+    {method:'GET',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:c.secretKey}});
   if (!res.ok) throw Error('Kashier session lookup failed');
-  const d = await res.json();
-  if (d.merchantId !== c.merchantId || d._id !== id) throw Error('Session identity mismatch');
+  const d = (await res.json())?.data;
+  if (!d || d.merchantId !== c.merchantId || d.sessionId !== id) throw Error('Session identity mismatch');
   if (typeof d.status !== 'string' || !/^[A-Z_]{1,48}$/.test(d.status)) throw Error('Unexpected session state');
   // Do not expose the complete provider document, customer data, or URLs.
   return {sessionId:id,status:d.status,mode:'test',fulfillmentVerified:false};

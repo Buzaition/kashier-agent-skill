@@ -1,0 +1,1123 @@
+{
+  "source": "https://developers.kashier.io/openapi.yaml",
+  "gitBlob": "e0e1aa4eb6dbe4832b0c442c4e6403a103a92752",
+  "openapi": "3.1.0",
+  "apiVersion": "v3",
+  "operations": [
+    {
+      "path": "/v3/payment/sessions",
+      "method": "POST",
+      "operationId": "createPaymentSession",
+      "module": "Payment sessions",
+      "status": "sandbox_preview",
+      "tool": "kashier_create_sandbox_session"
+    },
+    {
+      "path": "/v3/payment/sessions",
+      "method": "GET",
+      "operationId": "listPaymentSessions",
+      "module": "Payment sessions",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/sessions/{sessionId}/payment",
+      "method": "GET",
+      "operationId": "getPaymentSession",
+      "module": "Payment sessions",
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_session"
+    },
+    {
+      "path": "/v2/aggregator/transactions",
+      "method": "GET",
+      "operationId": "listTransactions",
+      "module": "Transactions",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/aggregator/transactions/{transactionId}",
+      "method": "GET",
+      "operationId": "getTransactionDetails",
+      "module": "Transactions",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/orders",
+      "method": "GET",
+      "operationId": "searchOrders",
+      "module": "Transactions",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/export",
+      "method": "GET",
+      "operationId": "exportTransactionBatches",
+      "module": "Transactions",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/orders/{orderId}",
+      "method": "PUT",
+      "operationId": "updateOrder",
+      "module": "Order operations",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/orders",
+      "method": "POST",
+      "operationId": "payWithToken",
+      "module": "Tokens",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/refund/{orderId}",
+      "method": "PUT",
+      "operationId": "refundOrder",
+      "module": "Order operations",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/void/{orderId}",
+      "method": "PUT",
+      "operationId": "voidOrder",
+      "module": "Order operations",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/capture/{orderId}",
+      "method": "PUT",
+      "operationId": "captureOrder",
+      "module": "Order operations",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/reversal/{orderId}",
+      "method": "PUT",
+      "operationId": "reverseOrder",
+      "module": "Order operations",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/cards/customer",
+      "method": "GET",
+      "operationId": "retrieveTokens",
+      "module": "Tokens",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/cards/tokens/{token}",
+      "method": "DELETE",
+      "operationId": "deleteToken",
+      "module": "Tokens",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/cards/tokens/{token}",
+      "method": "GET",
+      "operationId": "getToken",
+      "module": "Tokens",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/tokenization/tokens",
+      "method": "GET",
+      "operationId": "listSavedTokens",
+      "module": "Tokens",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/tokenization/tokens/export",
+      "method": "GET",
+      "operationId": "exportSavedTokens",
+      "module": "Tokens",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/tokenization/tokens/{token}",
+      "method": "DELETE",
+      "operationId": "deleteSavedToken",
+      "module": "Tokens",
+      "status": "pending_review"
+    },
+    {
+      "path": "/merchant/installments/banks/plans",
+      "method": "GET",
+      "operationId": "getInstallmentBanks",
+      "module": "Installments",
+      "status": "pending_review"
+    },
+    {
+      "path": "/merchant/installments/plans",
+      "method": "GET",
+      "operationId": "getInstallmentPlans",
+      "module": "Installments",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account",
+      "method": "GET",
+      "operationId": "getAccountInfo",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/transfers",
+      "method": "GET",
+      "operationId": "listTransfers",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/transfers/{transferId}",
+      "method": "GET",
+      "operationId": "getTransferDetails",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/transfers/fee-inquiry",
+      "method": "POST",
+      "operationId": "feeInquiry",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/transfers/single",
+      "method": "POST",
+      "operationId": "createTransfer",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/transfers/batch",
+      "method": "POST",
+      "operationId": "createBulkTransfer",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/parties",
+      "method": "GET",
+      "operationId": "listBeneficiaries",
+      "module": "Beneficiaries",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/parties",
+      "method": "POST",
+      "operationId": "createBeneficiary",
+      "module": "Beneficiaries",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/parties/{id}",
+      "method": "GET",
+      "operationId": "getBeneficiary",
+      "module": "Beneficiaries",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/parties/{id}",
+      "method": "PUT",
+      "operationId": "updateBeneficiary",
+      "module": "Beneficiaries",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/parties/{id}",
+      "method": "DELETE",
+      "operationId": "deleteBeneficiary",
+      "module": "Beneficiaries",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/parties/import",
+      "method": "POST",
+      "operationId": "importBeneficiaries",
+      "module": "Beneficiaries",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/parties/save-parties",
+      "method": "GET",
+      "operationId": "saveImportedBeneficiaries",
+      "module": "Beneficiaries",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers",
+      "method": "GET",
+      "operationId": "listCustomers",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers",
+      "method": "POST",
+      "operationId": "createCustomer",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers/{id}",
+      "method": "GET",
+      "operationId": "getCustomer",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers/{id}",
+      "method": "PUT",
+      "operationId": "updateCustomer",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers/{id}",
+      "method": "DELETE",
+      "operationId": "deleteCustomer",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers/{id}/payment-links",
+      "method": "GET",
+      "operationId": "getCustomerPaymentLinks",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers/audit-logs/{id}",
+      "method": "GET",
+      "operationId": "getCustomerAuditLogs",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers/export-async",
+      "method": "GET",
+      "operationId": "exportCustomers",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers/export-batch-async",
+      "method": "POST",
+      "operationId": "exportCustomerPaymentLinks",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers/import",
+      "method": "POST",
+      "operationId": "importCustomers",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/customers/savecustomers",
+      "method": "GET",
+      "operationId": "saveImportedCustomers",
+      "module": "Customers",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentRequest/import",
+      "method": "POST",
+      "operationId": "importPaymentLinks",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link",
+      "method": "GET",
+      "operationId": "listPaymentLinks",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link",
+      "method": "POST",
+      "operationId": "createPaymentLink",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link/statistics",
+      "method": "GET",
+      "operationId": "getPaymentLinkStatistics",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link/{paymentLinkId}",
+      "method": "GET",
+      "operationId": "getPaymentLink",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link/{paymentLinkId}",
+      "method": "PUT",
+      "operationId": "updatePaymentLink",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link/{paymentLinkId}",
+      "method": "DELETE",
+      "operationId": "deletePaymentLink",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link/{paymentLinkId}/events",
+      "method": "GET",
+      "operationId": "getPaymentLinkEvents",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link/share",
+      "method": "POST",
+      "operationId": "sharePaymentLink",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link/re-share",
+      "method": "POST",
+      "operationId": "resharePaymentLinks",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link/create-and-share",
+      "method": "POST",
+      "operationId": "createAndSharePaymentLink",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-link/export",
+      "method": "POST",
+      "operationId": "exportPaymentLinks",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentRequest/saveInvoice",
+      "method": "POST",
+      "operationId": "saveImportedPaymentLinks",
+      "module": "Payment links",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage",
+      "method": "POST",
+      "operationId": "createPaymentPage",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage",
+      "method": "GET",
+      "operationId": "listPaymentPages",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/{id}",
+      "method": "GET",
+      "operationId": "getPaymentPage",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/{id}",
+      "method": "PUT",
+      "operationId": "updatePaymentPage",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/{id}",
+      "method": "DELETE",
+      "operationId": "deletePaymentPage",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/{id}/payments",
+      "method": "GET",
+      "operationId": "listPaymentPagePayments",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/share",
+      "method": "POST",
+      "operationId": "sharePaymentPage",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/transactions/{orderId}",
+      "method": "GET",
+      "operationId": "getPaymentPagePayment",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/export",
+      "method": "GET",
+      "operationId": "exportPaymentPages",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/export-async",
+      "method": "GET",
+      "operationId": "exportPaymentPagesAsync",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/payments/{paymentPageId}/export",
+      "method": "GET",
+      "operationId": "exportPaymentPagePayments",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/paymentPage/payments/{paymentPageId}/export-async",
+      "method": "GET",
+      "operationId": "exportPaymentPagePaymentsAsync",
+      "module": "Payment pages",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/transfers/schedulers",
+      "method": "GET",
+      "operationId": "listPayoutSchedulers",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/transfers/schedulers/{schedulerId}",
+      "method": "GET",
+      "operationId": "getPayoutScheduler",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/transfers/schedulers/single",
+      "method": "POST",
+      "operationId": "createPayoutScheduler",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/transfers/batch",
+      "method": "GET",
+      "operationId": "listTransferBatches",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/transfers/batch/{batchId}",
+      "method": "GET",
+      "operationId": "getTransferBatch",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/transfers/merchant-transfer-id/{merchantTransferId}",
+      "method": "GET",
+      "operationId": "getTransferByMerchantTransferId",
+      "module": "Payouts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/cards/tokens",
+      "method": "POST",
+      "operationId": "createToken",
+      "module": "Tokens",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/overview/accounts-list",
+      "method": "GET",
+      "operationId": "listBalanceAccountsOverview",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/overview/{accountId}",
+      "method": "GET",
+      "operationId": "getBalanceAccountOverview",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/overview/payments/{accountId}",
+      "method": "GET",
+      "operationId": "getBalancePaymentsOverview",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/overview/payouts/{accountId}",
+      "method": "GET",
+      "operationId": "getBalancePayoutsOverview",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/{accountId}",
+      "method": "GET",
+      "operationId": "getBalanceAccountDetails",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/{accountId}/records",
+      "method": "GET",
+      "operationId": "listBalanceAccountRecords",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/{accountId}/records/export",
+      "method": "GET",
+      "operationId": "exportBalanceAccountRecords",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/export",
+      "method": "GET",
+      "operationId": "exportBalanceAccounts",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/search",
+      "method": "GET",
+      "operationId": "searchBalanceAccounts",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/account/payoutMethod",
+      "method": "GET",
+      "operationId": "getPrimaryAccountPayoutMethod",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/balance/record-details/{recordId}",
+      "method": "GET",
+      "operationId": "getBalanceRecordDetails",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/balance/payout-details/{recordId}",
+      "method": "GET",
+      "operationId": "getBalancePayoutDetails",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/balance/payout-details/{recordId}/export",
+      "method": "GET",
+      "operationId": "exportBalancePayoutDetails",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/hold/account/{accountId}",
+      "method": "GET",
+      "operationId": "listBalanceAccountHolds",
+      "module": "Balance and accounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/aggregator/settlement-transactions",
+      "method": "GET",
+      "operationId": "listSettledTransactions",
+      "module": "Settlement reporting",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/settlement/windows",
+      "method": "GET",
+      "operationId": "listSettlementWindows",
+      "module": "Settlement reporting",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/settlement/windows/{windowId}",
+      "method": "GET",
+      "operationId": "getSettlementWindow",
+      "module": "Settlement reporting",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/settlement/windows/{windowId}/batches/{batchId}",
+      "method": "GET",
+      "operationId": "getSettlementWindowBatch",
+      "module": "Settlement reporting",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/settlement/batches/{batchId}",
+      "method": "GET",
+      "operationId": "getSettlementBatch",
+      "module": "Settlement reporting",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/settlement/windows/batches/export",
+      "method": "GET",
+      "operationId": "exportSettlementBatches",
+      "module": "Settlement reporting",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch",
+      "method": "GET",
+      "operationId": "listBatches",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch",
+      "method": "POST",
+      "operationId": "createBatch",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch/{batchId}",
+      "method": "GET",
+      "operationId": "getBatch",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch/{batchId}",
+      "method": "PUT",
+      "operationId": "updateBatch",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch/{batchId}",
+      "method": "DELETE",
+      "operationId": "deleteBatch",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch/import",
+      "method": "POST",
+      "operationId": "importBatchItems",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch/{batchId}/create-share",
+      "method": "POST",
+      "operationId": "createBatchShare",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch/{batchId}/re-share",
+      "method": "POST",
+      "operationId": "reshareBatch",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch-item/{batchItemId}",
+      "method": "GET",
+      "operationId": "getBatchItem",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch-item/{batchItemId}",
+      "method": "PUT",
+      "operationId": "updateBatchItem",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/batch-item/{batchItemId}",
+      "method": "DELETE",
+      "operationId": "deleteBatchItem",
+      "module": "Bulk batches",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/constants/banks",
+      "method": "GET",
+      "operationId": "listBankConstants",
+      "module": "Constants",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/constants/cities",
+      "method": "GET",
+      "operationId": "listCityConstants",
+      "module": "Constants",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/constants/countries",
+      "method": "GET",
+      "operationId": "listCountryConstants",
+      "module": "Constants",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/constants/industries",
+      "method": "GET",
+      "operationId": "listIndustryConstants",
+      "module": "Constants",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/constants/payment-method-definition",
+      "method": "GET",
+      "operationId": "getPaymentMethodDefinitions",
+      "module": "Constants",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/payment-fees/calculate",
+      "method": "GET",
+      "operationId": "calculatePaymentFees",
+      "module": "Fees and discounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/discounts",
+      "method": "GET",
+      "operationId": "listDiscountNames",
+      "module": "Fees and discounts",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/instant-settlements/instant/eligible-transactions",
+      "method": "GET",
+      "operationId": "listEligibleInstantSettlementTransactions",
+      "module": "Instant settlement",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/instant-settlements/instant/suggestions",
+      "method": "POST",
+      "operationId": "getInstantSettlementSuggestions",
+      "module": "Instant settlement",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/instant-settlements/instant/inquiry",
+      "method": "POST",
+      "operationId": "inquireInstantSettlement",
+      "module": "Instant settlement",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/instant-settlements/instant-requests",
+      "method": "POST",
+      "operationId": "requestInstantSettlement",
+      "module": "Instant settlement",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/instant-settlements/instant-requests",
+      "method": "GET",
+      "operationId": "listInstantSettlementRequests",
+      "module": "Instant settlement",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/instant-settlements/instant-requests/{id}",
+      "method": "GET",
+      "operationId": "getInstantSettlementRequest",
+      "module": "Instant settlement",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/instant-settlements/instant-requests/{id}/transactions",
+      "method": "GET",
+      "operationId": "listInstantSettlementRequestTransactions",
+      "module": "Instant settlement",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/pos/messages/{serialNo}",
+      "method": "POST",
+      "operationId": "sendPosTerminalMessage",
+      "module": "POS terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/pos/qr",
+      "method": "POST",
+      "operationId": "createPosQrCode",
+      "module": "POS terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/pos/{terminalId}/transactions",
+      "method": "GET",
+      "operationId": "listPosTerminalTransactions",
+      "module": "POS terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/pos/{terminalId}/transactions/{transactionId}",
+      "method": "GET",
+      "operationId": "getPosTerminalTransaction",
+      "module": "POS terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/pos/report/{terminalId}",
+      "method": "GET",
+      "operationId": "getPosTerminalReport",
+      "module": "POS terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/pos/ack/{terminalId}",
+      "method": "POST",
+      "operationId": "acknowledgePosTerminalTransactions",
+      "module": "POS terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/pos/reconcile",
+      "method": "POST",
+      "operationId": "reconcilePosTerminal",
+      "module": "POS terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/pos/bnpl",
+      "method": "POST",
+      "operationId": "createPosBnplPayment",
+      "module": "POS terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v3/payment/pos/branches",
+      "method": "GET",
+      "operationId": "listPosBranches",
+      "module": "POS terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/terminals",
+      "method": "GET",
+      "operationId": "listPosTerminals",
+      "module": "Terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/terminals/branches",
+      "method": "GET",
+      "operationId": "listTerminalBranches",
+      "module": "Terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/terminals/export",
+      "method": "GET",
+      "operationId": "exportTerminals",
+      "module": "Terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/terminals/{identifier}",
+      "method": "GET",
+      "operationId": "getTerminal",
+      "module": "Terminals",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products",
+      "method": "GET",
+      "operationId": "listProducts",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products",
+      "method": "POST",
+      "operationId": "createProduct",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products/{id}",
+      "method": "GET",
+      "operationId": "getProduct",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products/{id}",
+      "method": "PUT",
+      "operationId": "updateProduct",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products/{id}/timeline",
+      "method": "GET",
+      "operationId": "getProductTimeline",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products/assign/categories",
+      "method": "PUT",
+      "operationId": "assignProductCategories",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products/categories/change",
+      "method": "PUT",
+      "operationId": "changeProductCategories",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products/export",
+      "method": "GET",
+      "operationId": "exportProducts",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products/export-async",
+      "method": "GET",
+      "operationId": "exportProductsAsync",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/products/upload",
+      "method": "POST",
+      "operationId": "uploadProductImage",
+      "module": "Products",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/category",
+      "method": "GET",
+      "operationId": "listCategories",
+      "module": "Categories",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/category",
+      "method": "POST",
+      "operationId": "createCategory",
+      "module": "Categories",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/category/{id}",
+      "method": "GET",
+      "operationId": "getCategory",
+      "module": "Categories",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/category/{id}",
+      "method": "PUT",
+      "operationId": "updateCategory",
+      "module": "Categories",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/category/{id}",
+      "method": "DELETE",
+      "operationId": "deleteCategory",
+      "module": "Categories",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/webhooks",
+      "method": "GET",
+      "operationId": "listWebhooks",
+      "module": "Webhooks",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/webhooks",
+      "method": "POST",
+      "operationId": "createWebhook",
+      "module": "Webhooks",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/webhooks/events",
+      "method": "GET",
+      "operationId": "listWebhookEvents",
+      "module": "Webhooks",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/webhooks/{webhookId}",
+      "method": "PUT",
+      "operationId": "updateWebhook",
+      "module": "Webhooks",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/webhooks/{webhookId}",
+      "method": "DELETE",
+      "operationId": "deleteWebhook",
+      "module": "Webhooks",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/webhooks/records/transaction/{transactionId}",
+      "method": "GET",
+      "operationId": "getWebhookRecordsForTransaction",
+      "module": "Webhooks",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/webhooks/records/transfer/{transferId}",
+      "method": "GET",
+      "operationId": "getWebhookRecordsForTransfer",
+      "module": "Webhooks",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/webhooks/records/{recordId}/resend",
+      "method": "POST",
+      "operationId": "resendWebhookRecord",
+      "module": "Webhooks",
+      "status": "pending_review"
+    },
+    {
+      "path": "/v2/webhooks/{webhookId}/test",
+      "method": "POST",
+      "operationId": "testWebhook",
+      "module": "Webhooks",
+      "status": "pending_review"
+    }
+  ]
+}
