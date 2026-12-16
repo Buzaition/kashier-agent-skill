@@ -33,6 +33,8 @@ import {inspectLifecycle,prepareAbandon,additionalSessionContracts} from './sess
 
 import {diagnoseApiError,errorIndicators,diagnosticCodes} from './api-error-guidance.mjs';
 
+import {verifySandboxWebhook,webhookSelfTest,signedFieldNames} from './webhook-intelligence.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -206,6 +208,8 @@ export function createServer() {
   }
   server.registerTool('kashier_additional_session_contracts',{description:'List two reference integration session routes outside pinned OpenAPI. Not verified or executable.',inputSchema:z.strictObject({}),annotations:{readOnlyHint:true,openWorldHint:false}},async()=>reply(additionalSessionContracts()));
   server.registerTool('kashier_diagnose_api_error',{description:'Offline troubleshooting guidance from sanitized diagnostic codes, HTTP status and fixed indicators. No root cause guarantee, retries or financial execution.',inputSchema:z.strictObject({code:z.enum(diagnosticCodes),httpStatus:z.number().int().min(100).max(599).optional(),indicators:z.array(z.enum(errorIndicators)).max(15).optional(),operationKind:z.enum(['read','write','unknown']).optional()}),annotations:{readOnlyHint:true,openWorldHint:false}},async input=>{try{return reply(diagnoseApiError(input));}catch{return failure('Invalid diagnostic metadata.');}});
+  server.registerTool('kashier_webhook_signature_self_test',{description:'Run public payment webhook signature fixture and negative controls offline. No merchant keys or network calls.',inputSchema:z.strictObject({}),annotations:{readOnlyHint:true,openWorldHint:false}},async()=>reply(webhookSelfTest()));
+  server.registerTool('kashier_verify_sandbox_webhook_signature',{description:'Verify only allowlisted signed payment fields with the locally configured test Payment API Key. Never submit a raw webhook, card data or credentials. No event, replay, transaction or fulfillment proof.',inputSchema:z.strictObject({signedData:z.strictObject(Object.fromEntries(signedFieldNames.map(k=>[k,z.union([z.string().max(256),z.number()]).optional()]))),signatureKeys:z.array(z.enum(signedFieldNames)).max(11),signature:z.string().regex(/^[a-fA-F0-9]{64}$/).length(64)}),annotations:{readOnlyHint:true,openWorldHint:false}},async input=>{try{return reply(verifySandboxWebhook(config(),input));}catch{return failure('Test payment signature verification unavailable.');}});
   return server;
 }
 const handle = serveStdio(createServer);
