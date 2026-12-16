@@ -73,3 +73,7 @@ Operator confirmed 36/36 tests and successful product list with empty results. P
 ## Second acceptance observations
 
 Operator confirmed 39/39 tests and successful empty payment pages list; five authenticated empty-list endpoints observed. Categories returned a data object instead of documented array. Run `node --env-file=.env scripts/probe-categories.mjs` for allowlisted nested field names/types and array lengths, no record values. Fee response at 100 and 250 had equal amount/originalAmount; fee semantics remain unverified. New read-only `kashier_observe_sandbox_payment_fee_response` exposes validated alternate numeric fields without claiming a fee or currency. The strict quote tool remains unchanged. Alternate response observation counted separately; 37 MCP tools, 40 written tests (new test pending), 30 network and 19 offline previews, no production execution.
+
+## Category list compatibility
+
+Operator reported 40/40 tests and observed category list data.docs array with nested pagination (empty). Support this envelope only for categories alongside the documented data array. Identity and page limits remain mandatory; ambiguous envelopes are rejected. Retest required; do not count category list as verified until normalized result succeeds. One new regression test pending. No permission changes, new network operations or production execution.

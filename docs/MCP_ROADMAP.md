@@ -51,3 +51,5 @@ Diagnostic retest: 35/35 tests passed. Product list has observed body[] envelope
 Operator confirmed 36/36 tests and product compatibility. Payment fee shape observed: amount and originalAmount numeric; no semantic mapping confirmed. Added local read acceptance batch for five merchant lists and two synthetic fee inputs, with minimized reports. Four authenticated empty-list connections, no new API coverage or production operations. New tests pending.
 
 Operator reported 39/39 tests and five connected authenticated list endpoints; categories nested envelope unconfirmed. Fee numeric alternate response observed twice; no fee semantics inferred. Added local category shape probe and separate fee observation tool. New regression test pending. Coverage counts unchanged.
+
+40/40 tests passed per operator. Category probe confirmed data.docs and nested pagination, so category-only compatibility added with regression checks. Retest pending. Other coverage unchanged.

@@ -57,3 +57,19 @@ test('observed sandbox product body envelope is accepted without weakening merch
  await assert.rejects(listMerchantResource(c,'products',{},mock(path,{body:Array(21).fill(row)})));
  await assert.rejects(listMerchantResource(c,'categories',{},mock('/v2/category?page=1&limit=20&sortBy=name',{body:[]})));
 });
+
+test('category data.docs compatibility preserves bounded pagination and merchant identity',async()=>{
+ const path='/v2/category?page=1&limit=20&sortBy=name';
+ const envelope=docs=>({status:200,data:{docs,total:docs.length,limit:20,page:1,pages:1,hasPrevPage:false,hasNextPage:false,prevPage:null,nextPage:null,private:'secret'}});
+ const empty=await listMerchantResource(c,'categories',{},mock(path,envelope([])));
+ assert.deepEqual(empty.items,[]);
+ assert.deepEqual(empty.pagination,{total:0,page:1,limit:20,pages:1,hasNextPage:false,hasPrevPage:false});
+ const full=await listMerchantResource(c,'categories',{},mock(path,envelope([row])));
+ assert.deepEqual(full.items,[{_id:'abc',name:'Demo'}]);
+ assert.ok(!JSON.stringify(full).includes('private'));
+ for(const merchantId of [undefined,'other'])await assert.rejects(listMerchantResource(c,'categories',{},mock(path,envelope([{...row,merchantId}]))));
+ await assert.rejects(listMerchantResource(c,'categories',{},mock(path,envelope(Array(21).fill(row)))));
+ await assert.rejects(listMerchantResource(c,'categories',{},mock(path,{data:{docs:{}}})));
+ await assert.rejects(listMerchantResource(c,'categories',{},mock(path,{...envelope([]),body:[]})));
+ await assert.rejects(listMerchantResource(c,'categories',{},mock(path,{...envelope([]),pagination:{}})));
+});

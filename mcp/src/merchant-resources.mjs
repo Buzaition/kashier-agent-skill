@@ -124,11 +124,19 @@ export async function listMerchantResource(c,kind,{page=1}={},fetcher=fetch){
       throw new SafeDiagnostic('RESPONSE_SHAPE',{shape:responseShape(response)});
     raw=response.body;
   }
+  // Observed category envelope is data.docs with pagination in data.
+  // Do not infer a list from an arbitrary object or accept ambiguous envelopes.
+  const nestedCategories=kind==='categories'&&isObject(response?.data);
+  if(nestedCategories){
+    if(response.body!==undefined||response.pagination!==undefined||!Array.isArray(response.data.docs))
+      throw new SafeDiagnostic('RESPONSE_SHAPE',{shape:responseShape(response)});
+    raw=response.data.docs;
+  }
   if(!Array.isArray(raw))throw new SafeDiagnostic('RESPONSE_SHAPE',{shape:responseShape(response)});
   if(raw.length>20)throw new SafeDiagnostic('PAGE_LIMIT');
   const items=raw.map(row=>sanitized(c,d,row));
-  const p=kind==='customers'?response.body:response.pagination;
-  return {mode:'test',page,items,pagination:isObject(p)?select(p,['total','totalCustomers','page','limit','pages','totalPages','hasNextPage']):null};
+  const p=kind==='customers'?response.body:nestedCategories?response.data:response.pagination;
+  return {mode:'test',page,items,pagination:isObject(p)?select(p,['total','totalCustomers','page','limit','pages','totalPages','hasNextPage','hasPrevPage','nextPage','prevPage']):null};
 }
 export async function getMerchantResource(c,kind,id,fetcher=fetch){
   const d=resource(c,kind);
