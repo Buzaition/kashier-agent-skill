@@ -11,6 +11,8 @@ import { prepareOrderOperation } from './order-operations.mjs';
 
 import { listMerchantResource, getMerchantResource } from './merchant-resources.mjs';
 
+import { prepareMerchantWrite } from './merchant-writes.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 export function createServer() {
@@ -92,6 +94,13 @@ export function createServer() {
       try{return reply(await getMerchantResource(config(),kind,id));}catch{return failure('Sandbox resource lookup unavailable or identity could not be verified.');}
     });
   }
+  server.registerTool('kashier_prepare_sandbox_merchant_write',{
+    description:'Prepare a non-executable offline create/update/delete request for synthetic links, pages, customers, products or categories. No network call. No product delete documented.',
+    inputSchema:z.strictObject({resource:z.enum(['payment_link','payment_page','customer','product','category']),action:z.enum(['create','update','delete']),id:z.string().max(128).optional(),name:z.string().max(90).optional(),amount:z.string().max(12).optional(),currency:z.enum(['EGP','USD','GBP','EUR']).optional()}),
+    annotations:{readOnlyHint:true,openWorldHint:false}
+  },async input=>{
+    try{return reply(prepareMerchantWrite(input));}catch{return failure('Invalid or unsupported merchant write preview. No request was sent.');}
+  });
   return server;
 }
 const handle = serveStdio(createServer);

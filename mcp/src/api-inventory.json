@@ -264,7 +264,8 @@
       "method": "POST",
       "operationId": "createCustomer",
       "module": "Customers",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/customers/{id}",
@@ -279,14 +280,16 @@
       "method": "PUT",
       "operationId": "updateCustomer",
       "module": "Customers",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/customers/{id}",
       "method": "DELETE",
       "operationId": "deleteCustomer",
       "module": "Customers",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/customers/{id}/payment-links",
@@ -350,7 +353,8 @@
       "method": "POST",
       "operationId": "createPaymentLink",
       "module": "Payment links",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/payment-link/statistics",
@@ -372,14 +376,16 @@
       "method": "PUT",
       "operationId": "updatePaymentLink",
       "module": "Payment links",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/payment-link/{paymentLinkId}",
       "method": "DELETE",
       "operationId": "deletePaymentLink",
       "module": "Payment links",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/payment-link/{paymentLinkId}/events",
@@ -428,7 +434,8 @@
       "method": "POST",
       "operationId": "createPaymentPage",
       "module": "Payment pages",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/paymentPage",
@@ -451,14 +458,16 @@
       "method": "PUT",
       "operationId": "updatePaymentPage",
       "module": "Payment pages",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/paymentPage/{id}",
       "method": "DELETE",
       "operationId": "deletePaymentPage",
       "module": "Payment pages",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/paymentPage/{id}/payments",
@@ -987,7 +996,8 @@
       "method": "POST",
       "operationId": "createProduct",
       "module": "Products",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/products/{id}",
@@ -1002,7 +1012,8 @@
       "method": "PUT",
       "operationId": "updateProduct",
       "module": "Products",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/products/{id}/timeline",
@@ -1059,7 +1070,8 @@
       "method": "POST",
       "operationId": "createCategory",
       "module": "Categories",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/category/{id}",
@@ -1074,14 +1086,16 @@
       "method": "PUT",
       "operationId": "updateCategory",
       "module": "Categories",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/category/{id}",
       "method": "DELETE",
       "operationId": "deleteCategory",
       "module": "Categories",
-      "status": "pending_review"
+      "status": "offline_contract_preview",
+      "tool": "kashier_prepare_sandbox_merchant_write"
     },
     {
       "path": "/v2/webhooks",

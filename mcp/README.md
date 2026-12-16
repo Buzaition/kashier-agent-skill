@@ -32,7 +32,7 @@ https://developers.kashier.io/docs/api-reference/payment-sessions/getPaymentSess
 https://developers.kashier.io/docs/get-started/secret-keys
 https://developers.kashier.io/openapi.yaml
 
-The pinned v3 specification is now inventoried: 159 operations, 132 paths, 21 modules. Nineteen endpoint previews (including five public reference reads); zero real sandbox verifications. Five additional order operations have offline contract previews; 135 operations are pending review. The inventory is metadata only, not an arbitrary HTTP executor. The pinned specification declares a proprietary license; confirm redistribution rights before public distribution. See ../docs/MCP_ROADMAP.md.
+The pinned v3 specification is now inventoried: 159 operations, 132 paths, 21 modules. Nineteen endpoint previews (including five public reference reads); zero real sandbox verifications. Nineteen operations have offline contract previews; 121 operations are pending review. The inventory is metadata only, not an arbitrary HTTP executor. The pinned specification declares a proprietary license; confirm redistribution rights before public distribution. See ../docs/MCP_ROADMAP.md.
 
 ## Phase 3A preview
 
@@ -45,3 +45,7 @@ Five public reference tools: `kashier_list_banks`, `kashier_list_cities`, `kashi
 ## Phase 3C — merchant resource reads
 
 Ten list/get tools cover payment links, pages, customers, products and categories. Require KASHIER_ENABLE_SANDBOX_MERCHANT_READS=true and a separately configured test merchant and test secret; disabled by default. All queries use fixed test origin, bounded pagination, exact IDs for details, strict merchant matching and projected fields. Customer outputs include IDs and timestamps only; no names, contacts or audit timelines. No create/update/delete/share/export functionality. Actual authenticated test account behavior and response contracts remain unverified. The 15/15 Phase 3B unit tests and successful offline refund MCP invocation were reported by the operator on 2026-12-16.
+
+## Phase 3D — merchant write previews
+
+One offline tool, kashier_prepare_sandbox_merchant_write, covers 14 documented basic create/update/delete operations with restricted synthetic examples. No product delete is documented. Links are draft/suspended, pages unpublished, customers synthetic without contact details. Product updates cover name and price. No network execution or permission claim. Update and delete eligibility must be verified before implementing sandbox execution. Phase 3C operator reported 19/19 tests passing and 24 tools discovered.
