@@ -5,6 +5,8 @@ import { config, configurationStatus, createSandboxSession, getSandboxSession, d
 
 import { coverage, listOperations } from './inventory.mjs';
 
+import { listConstants, lookupSandboxOrder, listSandboxTransactions } from './reads.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 export function createServer() {
@@ -42,6 +44,27 @@ export function createServer() {
     inputSchema:z.object({module:z.string().max(80).optional(),query:z.string().max(100).optional(),page:z.number().int().min(1).max(1000).optional()}),
     annotations:{readOnlyHint:true,openWorldHint:false}
   },async input=>reply(listOperations(input)));
+  const refSchema=z.object({page:z.number().int().min(1).max(1000).optional(),query:z.string().max(100).optional()});
+  for(const [kind,name,description] of [
+    ['banks','kashier_list_banks','List bank-level names and abbreviations, excluding branch data.'],
+    ['cities','kashier_list_cities','List Egyptian governorates and subdivision codes.'],
+    ['countries','kashier_list_countries','List countries and dialing codes without embedded flags.'],
+    ['industries','kashier_list_industries','List industries and sectors.'],
+    ['methods','kashier_list_payment_methods','List public payment method names, not merchant entitlement.']
+  ]){
+    server.registerTool(name,{description:description+' Uses the test API public reference endpoint.',inputSchema:refSchema,annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
+      try{return reply(await listConstants(kind,input));}catch{return failure('Reference lookup failed.');}
+    });
+  }
+  const orderSchema=z.object({order:z.string().regex(/^mcp-test-[A-Za-z0-9_-]{1,80}$/),page:z.number().int().min(1).max(1000).optional()});
+  for(const [name,fn,description] of [
+    ['kashier_lookup_sandbox_order',lookupSandboxOrder,'Look up exact synthetic order and sanitized reconciliation records.'],
+    ['kashier_list_sandbox_transactions',listSandboxTransactions,'List sanitized transactions for an exact synthetic order and configured test merchant.']
+  ]){
+    server.registerTool(name,{description:description+' Not fulfillment authorization.',inputSchema:orderSchema,annotations:{readOnlyHint:true,openWorldHint:true}},async({order,page})=>{
+      try{return reply(await fn(config(),order,{page}));}catch{return failure('Sandbox read failed or identity could not be verified.');}
+    });
+  }
   return server;
 }
 const handle = serveStdio(createServer);

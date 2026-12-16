@@ -9,8 +9,8 @@ test('catalog counts distinguish documented from executable',()=>{
   assert.equal(c.paths,132);
   assert.equal(Object.keys(c.modules).length,21);
   assert.deepEqual({...c.methods},{POST:39,GET:94,PUT:16,DELETE:10});
-  assert.equal(c.sandboxPreview,2);
-  assert.equal(c.pendingReview,157);
+  assert.equal(c.sandboxPreview,9);
+  assert.equal(c.pendingReview,150);
   assert.equal(c.sandboxVerified,0);
   assert.equal(c.productionEnabled,0);
 });

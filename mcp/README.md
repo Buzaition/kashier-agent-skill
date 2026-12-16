@@ -32,4 +32,8 @@ https://developers.kashier.io/docs/api-reference/payment-sessions/getPaymentSess
 https://developers.kashier.io/docs/get-started/secret-keys
 https://developers.kashier.io/openapi.yaml
 
-The pinned v3 specification is now inventoried: 159 operations, 132 paths, 21 modules. Two sandbox prototypes; zero real sandbox verifications. The remaining 157 operations are pending review. The inventory is metadata only, not an arbitrary HTTP executor. The pinned specification declares a proprietary license; confirm redistribution rights before public distribution. See ../docs/MCP_ROADMAP.md.
+The pinned v3 specification is now inventoried: 159 operations, 132 paths, 21 modules. Nine endpoint previews (including five public reference reads); zero real sandbox verifications. The remaining 150 operations are pending review. The inventory is metadata only, not an arbitrary HTTP executor. The pinned specification declares a proprietary license; confirm redistribution rights before public distribution. See ../docs/MCP_ROADMAP.md.
+
+## Phase 3A preview
+
+Five public reference tools: `kashier_list_banks`, `kashier_list_cities`, `kashier_list_countries`, `kashier_list_industries`, `kashier_list_payment_methods`. Paginated output, no credentials sent. `kashier_lookup_sandbox_order` and `kashier_list_sandbox_transactions` use only synthetic mcp-test- references and test secret, exact filtering, and minimized output. Order lookup relies on merchant-scoped API authorization when no merchant ID is returned. No production or fulfillment authorization. Provider connectivity remains unverified. Transaction detail, exports, and financial mutations remain disabled.

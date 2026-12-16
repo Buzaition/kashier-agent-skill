@@ -32,7 +32,8 @@
       "method": "GET",
       "operationId": "listTransactions",
       "module": "Transactions",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_transactions"
     },
     {
       "path": "/v2/aggregator/transactions/{transactionId}",
@@ -46,7 +47,8 @@
       "method": "GET",
       "operationId": "searchOrders",
       "module": "Transactions",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_lookup_sandbox_order"
     },
     {
       "path": "/v3/payment/export",
@@ -767,35 +769,40 @@
       "method": "GET",
       "operationId": "listBankConstants",
       "module": "Constants",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_banks"
     },
     {
       "path": "/v2/constants/cities",
       "method": "GET",
       "operationId": "listCityConstants",
       "module": "Constants",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_cities"
     },
     {
       "path": "/v2/constants/countries",
       "method": "GET",
       "operationId": "listCountryConstants",
       "module": "Constants",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_countries"
     },
     {
       "path": "/v2/constants/industries",
       "method": "GET",
       "operationId": "listIndustryConstants",
       "module": "Constants",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_industries"
     },
     {
       "path": "/v2/constants/payment-method-definition",
       "method": "GET",
       "operationId": "getPaymentMethodDefinitions",
       "module": "Constants",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_payment_methods"
     },
     {
       "path": "/v2/payment-fees/calculate",

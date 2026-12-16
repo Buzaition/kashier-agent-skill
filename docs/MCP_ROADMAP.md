@@ -30,4 +30,6 @@ Bundle existing skill with verified MCP manifest for Codex, Claude Code and othe
 
 ## Current blockers
 
-Pinned OpenAPI v3 snapshot now enumerated: 159 operations, 132 paths, 21 modules. Git blob e0e1aa4eb6dbe4832b0c442c4e6403a103a92752. Two sandbox previews, 157 pending review, zero sandbox-verified and zero production-enabled. Authentication/schema/risk review of remaining operations is incomplete. GET is not proof of read-only behavior (e.g. save-import and export operations). The source declares a proprietary license: verify redistribution permission. No real sandbox credentials provided, no live calls performed. All non-preview operations remain unimplemented.
+Pinned OpenAPI v3 snapshot now enumerated: 159 operations, 132 paths, 21 modules. Git blob e0e1aa4eb6dbe4832b0c442c4e6403a103a92752. Nine sandbox/test-origin previews, 150 pending review, zero sandbox-verified and zero production-enabled. Authentication/schema/risk review of remaining operations is incomplete. GET is not proof of read-only behavior (e.g. save-import and export operations). The source declares a proprietary license: verify redistribution permission. No real sandbox credentials provided, no live calls performed. All non-preview operations remain unimplemented.
+
+Phase 3A: five public reference operations and two synthetic order/transaction reads added. Mock verification pending. No transaction-detail or export endpoint enabled; no financial mutations added.
