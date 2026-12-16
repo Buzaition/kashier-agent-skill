@@ -75,3 +75,5 @@ Phase 5A: 63/63 tests passed per operator. Terminal and six-field partial statis
 70/70 tests passed per operator. Session inspection and exact order read connected; capture consistency still requires review. Added redacted reason codes and blocker counts, no acceptance predicate relaxed. 72 tests written (2 pending), 14 authenticated endpoint observations, 3 nonempty merchant record-read endpoints. No new operations or financial execution.
 
 Phase 5A: 72/72 tests passed; observed 3DS challenge history explains false review. Narrow observed authentication-pattern compatibility added, all financial predicates retained. Three new regression tests pending (75 written); real capture verification retest required. No new execution or coverage claims.
+
+Phase 5A: operator confirmed 75/75 tests and independent sandbox capture verification. Observed fully refunded session with retained CAPTURED order and two successful refunds matching the original capture. Added narrow full-refund status compatibility; exact transaction evidence remains mandatory. Two regression tests pending (77 written); actual refund verification pending. No settlement or execution claims.

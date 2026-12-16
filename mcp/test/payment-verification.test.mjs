@@ -100,3 +100,35 @@ test('completed authentication cannot override financial blockers or refund chec
  assert.equal((await verifyRefund(c,i,mock(s,o))).providerRefundVerified,true);
  assert.equal((await verifyRefund(c,i,mock(s,{...o,totalRefundedAmount:41}))).providerRefundVerified,false);
 });
+
+const observedRefundSession={...session,status:'REFUNDED'};
+const firstRefund={transactionId:'R1',operation:'refund',status:'SUCCESS',amount:10,currency:'EGP'};
+const secondRefund={...firstRefund,transactionId:'R2',amount:90};
+const observedRefundOrder={...order,totalRefundedAmount:100,transactions:[...authenticationRows,capture,firstRefund,secondRefund]};
+test('fully refunded session with retained CAPTURED order status verifies both exact refund transactions',async()=>{
+ for(const [refundTransactionId,refundAmount] of [['R1','10.00'],['R2','90.00']]){
+  const r=await verifyRefund(c,{...input,refundTransactionId,refundAmount},mock(observedRefundSession,observedRefundOrder));
+  assert.equal(r.providerRefundVerified,true);assert.equal(r.requiresReview,false);
+  assert.equal(r.refundStatusPattern,'OBSERVED_FULL_REFUND_ORDER_CAPTURED');
+  assert.equal(r.providerReportedRefunded,'100.00');assert.deepEqual(r.reviewReasons,[]);
+  assert.equal(r.fulfillmentVerified,false);assert.equal(r.settlementVerified,false);assert.equal(r.financialExecutionEnabled,false);
+ }
+ assert.equal((await verifyPayment(c,input,mock(observedRefundSession,observedRefundOrder))).providerCaptureVerified,false);
+});
+test('retained CAPTURED status does not permit inconsistent, partial, or unresolved refund evidence',async()=>{
+ const i={...input,refundTransactionId:'R1',refundAmount:'10.00'};
+ for(const o of [
+  {...observedRefundOrder,totalRefundedAmount:99},
+  {...observedRefundOrder,transactions:[...authenticationRows,capture,firstRefund]},
+  {...observedRefundOrder,transactions:[...authenticationRows,capture,firstRefund,{...secondRefund,status:'PENDING'}]},
+  {...observedRefundOrder,transactions:[...observedRefundOrder.transactions,{...capture,transactionId:'TX2',status:'PENDING'}]},
+  {...observedRefundOrder,transactions:[...authenticationRows,capture,{...firstRefund,amount:100}]},
+  {...observedRefundOrder,status:'AUTHORIZED'}
+ ]){
+  const r=await verifyRefund(c,i,mock(observedRefundSession,o));assert.equal(r.providerRefundVerified,false);assert.equal(r.requiresReview,true);
+ }
+ assert.equal((await verifyRefund(c,i,mock({...session,status:'PARTIALLY_REFUNDED'},{...order,totalRefundedAmount:10,transactions:[capture,firstRefund]}))).providerRefundVerified,false);
+ assert.equal((await verifyRefund(c,{...i,refundAmount:'11.00'},mock(observedRefundSession,observedRefundOrder))).providerRefundVerified,false);
+ assert.equal((await verifyRefund(c,{...i,refundTransactionId:'UNKNOWN'},mock(observedRefundSession,observedRefundOrder))).providerRefundVerified,false);
+ await assert.rejects(verifyRefund(c,i,mock(observedRefundSession,{...observedRefundOrder,transactions:[...observedRefundOrder.transactions,firstRefund]})));
+});
