@@ -21,3 +21,6 @@ test('sandbox request and response',async()=>{
  assert.equal(result.id,'abc');
 });
 test('live blocked',async()=>assert.rejects(createSession({mode:'live',secretKey:'fake',apiKey:'fake',merchantId:'MID-test'},{}),/Live disabled/));
+
+// Include dependency-free MCP core tests in the existing Node CI entrypoint.
+import '../mcp/test/core.test.mjs';

@@ -1,0 +1,33 @@
+# Kashier MCP roadmap
+
+Preserve the community-maintained agent skill and add a separate executable MCP package. This repository is public: no merchant secrets, production records, or actual customer information may enter it.
+
+## Gate 0: API inventory (incomplete)
+
+Acquire the official OpenAPI file from https://developers.kashier.io/openapi.yaml, pin its SHA-256 and version, resolve references, enumerate every operation, and classify each as read, sandbox write, live write, sensitive or unsupported. Record exact server origin, auth scheme, input/output schema, required merchant role, test availability and source. Do not auto-expose raw endpoint execution. Coverage = accounted-for documented operations / total documented operations, with implemented and sandbox-verified counts reported separately.
+
+Modules to inventory: sessions, transactions, order operations, tokens, installments, links, pages, customers, recurring payments, payouts, beneficiaries, balances, settlements, instant settlements, products, categories, POS, terminals, webhooks, credentials and access. Exact endpoint counts depend on the pinned spec and enabled merchant products.
+
+## Gate 1: local foundation (preview)
+
+Local Node stdio MCP, fixed sandbox origin, configuration status and docs pointers, synthetic checkout and status lookup. Reuses existing checkout example. Add a dependency lock, SDK protocol smoke test, full schema contract tests and independent sandbox acceptance. All production operations disabled.
+
+## Gate 2: verified read tools
+
+Generate typed schema inventory and operation-specific read tools. Minimize outputs, paginate, restrict by merchant and environment, test authentication and error responses. Never expose card numbers, CVV, reusable tokens, secrets or raw sensitive response bodies.
+
+## Gate 3: sandbox writes and financial operations
+
+Add documented refund/capture/void, links, subscriptions and other supported operations individually. Enforce explicit operator approval, idempotency where documented, durable attempt records, decimal arithmetic, status reconciliation, rate limits and audit logs. Mock failure modes and perform sandbox tests with synthetic data. No blind retries.
+
+## Gate 4: production authorization
+
+Default deny. Require separate credentials, merchant-scoped least privilege, trusted human approval bound to exact operation/amount/currency/merchant and expiry, single-use authorization outside model control, independent reconciliation and redacted audit trail. Provider-side credential management and payout functions require additional review; never return secrets. No arbitrary HTTP proxy.
+
+## Gate 5: packaging and remote hosting
+
+Bundle existing skill with verified MCP manifest for Codex, Claude Code and other supported clients. Publish only after lockfile, license, security review and install tests. Evaluate Cloudflare Workers remote transport, OAuth, encrypted tenant-scoped secret storage, D1 audit logs and provider IP allowlist compatibility. Do not deploy publicly until authentication and isolation tests pass.
+
+## Current blockers
+
+Full OpenAPI snapshot unavailable during initial implementation, no real merchant sandbox credentials provided, no live calls performed. All non-preview modules are planned, not implemented.
