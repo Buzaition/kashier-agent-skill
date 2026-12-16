@@ -65,3 +65,7 @@ Operator reported 31/31 tests passing and successful authenticated empty custome
 ## Observed sandbox contract differences
 
 Operator reported 35/35 tests passing. Product list returned body array instead of documented data array; both mutually exclusive envelopes are now supported for product lists only, with strict merchant/ID and size checks unchanged. Fee calculation returned a root amount but omitted expected fee/total/currency/channel fields; keep the quote tool fail-closed. Run `node --env-file=.env scripts/probe-payment-fee.mjs` locally from mcp to inspect only top-level field names and types (review/redact names before sharing). No raw response values or credentials printed. Neither endpoint is marked verified pending successful retest. New regression test pending.
+
+## Read acceptance batch
+
+Operator confirmed 36/36 tests and successful product list with empty results. Payment fee probe found numeric amount and originalAmount only; meanings remain unverified and the MCP fee quote remains fail-closed. Run `node --env-file=.env scripts/run-read-acceptance.mjs` to test all five merchant resource lists and two fixed synthetic fee amounts in one read-only pass. The report contains record counts and numeric fee observations only, not customer records or credentials. No inferred fee or currency. Four authenticated empty-list observations; full sandbox verification remains zero. New tests pending.

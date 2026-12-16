@@ -47,3 +47,5 @@ Phase 3E.1 operator validation: 27/27 tests; authenticated payment-link and bala
 Phase 3E.2 local tests 31/31 passed; authenticated customers list succeeded (empty). Product list and payment fee quote failed with generic errors. Diagnostic patch keeps strict validation and exposes fixed codes/status/shape types only; retest required. Three authenticated endpoints observed. No new network operations or production access.
 
 Diagnostic retest: 35/35 tests passed. Product list has observed body[] envelope; compatibility patch retains all identity checks. Payment fee quote has unconfirmed field names; local operator-only shape probe added, no financial value mapping guessed. Retest pending, coverage unchanged.
+
+Operator confirmed 36/36 tests and product compatibility. Payment fee shape observed: amount and originalAmount numeric; no semantic mapping confirmed. Added local read acceptance batch for five merchant lists and two synthetic fee inputs, with minimized reports. Four authenticated empty-list connections, no new API coverage or production operations. New tests pending.
