@@ -17,8 +17,11 @@ import {financialTools,readFinancialResource} from './financial-reads.mjs';
 
 import {quoteTransferFee,calculatePaymentFee} from './fee-quotes.mjs';
 
+import {safeDiagnostic} from './diagnostics.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
+const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
 export function createServer() {
   const server = new McpServer({name:'kashier-mcp',version:'0.1.0'});
   server.registerTool('kashier_config_status',{
@@ -88,14 +91,14 @@ export function createServer() {
       inputSchema:z.object({page:z.number().int().min(1).max(1000).optional()}),
       annotations:{readOnlyHint:true,openWorldHint:true}
     },async input=>{
-      try{return reply(await listMerchantResource(config(),kind,input));}catch{return failure('Sandbox resource list unavailable or identity could not be verified.');}
+      try{return reply(await listMerchantResource(config(),kind,input));}catch(error){return diagnosticFailure('Sandbox resource list unavailable or identity could not be verified.',error);}
     });
     server.registerTool('kashier_get_sandbox_'+kind,{
       description:'Get minimized '+label+' by exact provider identifier for the configured test merchant. Requires operator opt-in.',
       inputSchema:z.object({id:z.string().regex(/^[A-Za-z0-9_-]{1,128}$/)}),
       annotations:{readOnlyHint:true,openWorldHint:true}
     },async({id})=>{
-      try{return reply(await getMerchantResource(config(),kind,id));}catch{return failure('Sandbox resource lookup unavailable or identity could not be verified.');}
+      try{return reply(await getMerchantResource(config(),kind,id));}catch(error){return diagnosticFailure('Sandbox resource lookup unavailable or identity could not be verified.',error);}
     });
   }
   server.registerTool('kashier_prepare_sandbox_merchant_write',{
@@ -116,12 +119,12 @@ export function createServer() {
     description:'Request a test payout fee quote only, never creates a transfer. May require payout permission and IP allowlist.',
     inputSchema:z.strictObject({amount:z.string().max(12),method:z.enum(['card','wallet','bank','instant wallet'])}),
     annotations:{readOnlyHint:true,openWorldHint:true}
-  },async input=>{try{return reply(await quoteTransferFee(config(),input));}catch{return failure('Test transfer fee inquiry unavailable; verify permission, IP allowlist and test support.');}});
+  },async input=>{try{return reply(await quoteTransferFee(config(),input));}catch(error){return diagnosticFailure('Test transfer fee inquiry unavailable; verify permission, IP allowlist and test support.',error);}});
   server.registerTool('kashier_calculate_sandbox_payment_fee',{
     description:'Calculate a test payment fee quote without creating a payment.',
     inputSchema:z.strictObject({amount:z.string().max(12),interactionSource:z.enum(['POS','ECOMMERCE'])}),
     annotations:{readOnlyHint:true,openWorldHint:true}
-  },async input=>{try{return reply(await calculatePaymentFee(config(),input));}catch{return failure('Test payment fee inquiry unavailable; verify permission and test support.');}});
+  },async input=>{try{return reply(await calculatePaymentFee(config(),input));}catch(error){return diagnosticFailure('Test payment fee inquiry unavailable; verify permission and test support.',error);}});
   return server;
 }
 const handle = serveStdio(createServer);

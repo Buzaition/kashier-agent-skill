@@ -57,3 +57,7 @@ Nine opt-in test-origin reads cover account info, balance account list/detail, t
 ## Phase 3E.2 — fee quotes and authenticated connectivity
 
 Operator reported 27/27 tests passing and authenticated empty-list responses for payment links and balance accounts on 2026-12-16. No account-specific data recorded. `authenticatedEndpointVerified` counts these connectivity observations separately from `sandboxVerified` (full contract verification remains zero). Two new test-only fee quote tools require financial read opt-in. Transfer fee inquiry uses the documented POST quote route, not the create-transfer route. Payment fee calculation uses GET. No transfers or payments initiated. Actual fee endpoint support, permissions and IP allowlist remain unverified. Current: 30 network previews, 19 offline previews, 110 pending. New tests pending.
+
+## Safe diagnostic follow-up
+
+Operator reported 31/31 tests passing and successful authenticated empty customer list. Products list and payment fee calculation returned generic MCP errors; root cause unknown. Safe diagnostics now expose only fixed error codes, HTTP status and allowlisted response field types for merchant reads and fee quotes. No raw provider payload, credentials, identity values or exception messages. No contract validation relaxed. Three authenticated connectivity observations, zero full record-level sandbox validations. New tests pending.

@@ -1,5 +1,6 @@
 import { configurationStatus } from './core.mjs';
 import { getJson } from './reads.mjs';
+import {SafeDiagnostic,responseShape} from './diagnostics.mjs';
 
 // Fixed documented routes only; no user-supplied URL or arbitrary request options.
 const resources=Object.freeze({
@@ -99,12 +100,14 @@ function select(v,keys){
 }
 function resource(c,kind){
   if(c.mode!=='test'||!c.merchantId||!configurationStatus(c).testSecretConfigured||c.merchantReads!==true)
-    throw Error('Explicit opt-in and test merchant credentials required');
+    throw new SafeDiagnostic('CONFIG_REQUIRED');
   if(!Object.hasOwn(resources,kind))throw Error('Unsupported resource');
   return resources[kind];
 }
 function sanitized(c,d,row){
-  if(!isObject(row)||row.merchantId!==c.merchantId||!validId(row[d.idKey]))throw Error('Resource identity or merchant mismatch');
+  if(!isObject(row))throw new SafeDiagnostic('RESPONSE_SHAPE',{shape:responseShape(row)});
+  if(row.merchantId!==c.merchantId)throw new SafeDiagnostic('MERCHANT_MISMATCH',{shape:responseShape(row)});
+  if(!validId(row[d.idKey]))throw new SafeDiagnostic('IDENTITY_MISMATCH',{shape:responseShape(row)});
   return select(row,d.fields);
 }
 export async function listMerchantResource(c,kind,{page=1}={},fetcher=fetch){
@@ -114,7 +117,8 @@ export async function listMerchantResource(c,kind,{page=1}={},fetcher=fetch){
   if(kind==='categories')q.set('sortBy','name');
   const response=await getJson(d.path+'?'+q,c.secretKey,fetcher);
   const raw=kind==='customers'?response?.body?.customers:response?.[d.listKey];
-  if(!Array.isArray(raw)||raw.length>20)throw Error('Unexpected paginated response');
+  if(!Array.isArray(raw))throw new SafeDiagnostic('RESPONSE_SHAPE',{shape:responseShape(response)});
+  if(raw.length>20)throw new SafeDiagnostic('PAGE_LIMIT');
   const items=raw.map(row=>sanitized(c,d,row));
   const p=kind==='customers'?response.body:response.pagination;
   return {mode:'test',page,items,pagination:isObject(p)?select(p,['total','totalCustomers','page','limit','pages','totalPages','hasNextPage']):null};
@@ -124,6 +128,6 @@ export async function getMerchantResource(c,kind,id,fetcher=fetch){
   if(!validId(id))throw Error('Invalid resource ID');
   const raw=await getJson(d.path+'/'+encodeURIComponent(id),c.secretKey,fetcher);
   const row=raw?.[d.getKey];
-  if(!isObject(row)||row[d.idKey]!==id)throw Error('Resource identity mismatch');
+  if(!isObject(row)||row[d.idKey]!==id)throw new SafeDiagnostic('IDENTITY_MISMATCH',{shape:responseShape(row)});
   return {mode:'test',item:sanitized(c,d,row)};
 }

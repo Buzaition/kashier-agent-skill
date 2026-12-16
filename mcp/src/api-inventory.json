@@ -263,7 +263,12 @@
       "operationId": "listCustomers",
       "module": "Customers",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_customers"
+      "tool": "kashier_list_sandbox_customers",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator MCP Inspector returned empty customer list with pagination. Nonempty record validation pending."
+      }
     },
     {
       "path": "/v2/customers",

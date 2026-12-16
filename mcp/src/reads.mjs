@@ -1,22 +1,27 @@
 import {origin,configurationStatus} from './core.mjs';
 
+import {SafeDiagnostic,safeFetch} from './diagnostics.mjs';
+
 const routes=Object.freeze({banks:'/v2/constants/banks',cities:'/v2/constants/cities',countries:'/v2/constants/countries',industries:'/v2/constants/industries',methods:'/v2/constants/payment-method-definition'});
 const limitBytes=8*1024*1024;
 export async function getJson(path,secret,fetcher) {
   const headers={Accept:'application/json'};
   if(secret) headers.Authorization=secret;
-  const response=await fetcher(origin+path,{method:'GET',headers,redirect:'error',signal:AbortSignal.timeout(15000)});
+  const response=await safeFetch(fetcher,origin+path,{method:'GET',headers,redirect:'error',signal:AbortSignal.timeout(15000)});
   return readJsonResponse(response);
 }
 export async function readJsonResponse(response) {
-  if(!response.ok) throw Error('Provider read failed');
+  if(!response.ok) {try{await response.body?.cancel();}catch{}throw new SafeDiagnostic('HTTP_ERROR',{status:response.status});}
   const reader=response.body?.getReader();
-  if(!reader) throw Error('Missing response body');
+  if(!reader) throw new SafeDiagnostic('MISSING_BODY',{status:response.status});
   const decoder=new TextDecoder('utf-8',{fatal:true});let size=0,text='';
   try {
-    for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limitBytes){await reader.cancel();throw Error('Response too large');}text+=decoder.decode(value,{stream:true});}
+    for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limitBytes){await reader.cancel();throw new SafeDiagnostic('BODY_TOO_LARGE',{status:response.status});}text+=decoder.decode(value,{stream:true});}
     text+=decoder.decode();
     return JSON.parse(text);
+  } catch(error) {
+    if(error instanceof SafeDiagnostic)throw error;
+    throw new SafeDiagnostic(error?.name==='TimeoutError'||error?.name==='AbortError'?'TIMEOUT':error instanceof SyntaxError||error instanceof TypeError?'INVALID_JSON':'NETWORK_ERROR',{status:response.status});
   } finally {reader.releaseLock();}
 }
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
