@@ -416,7 +416,8 @@
       "method": "GET",
       "operationId": "getPaymentLinkEvents",
       "module": "Payment links",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_payment_link_events"
     },
     {
       "path": "/v2/payment-link/share",
@@ -754,7 +755,8 @@
       "method": "GET",
       "operationId": "listBatches",
       "module": "Bulk batches",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_billing_batches"
     },
     {
       "path": "/v2/batch",
@@ -768,7 +770,8 @@
       "method": "GET",
       "operationId": "getBatch",
       "module": "Bulk batches",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_billing_batch"
     },
     {
       "path": "/v2/batch/{batchId}",
@@ -810,7 +813,8 @@
       "method": "GET",
       "operationId": "getBatchItem",
       "module": "Bulk batches",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_billing_batch_item"
     },
     {
       "path": "/v2/batch-item/{batchItemId}",
@@ -903,7 +907,12 @@
       "operationId": "listEligibleInstantSettlementTransactions",
       "module": "Instant settlement",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_eligible_settlement_transactions"
+      "tool": "kashier_list_sandbox_eligible_settlement_transactions",
+      "verification": {
+        "level": "sandbox_http_401_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator observed HTTP 401; cause unconfirmed. No permission escalation or live fallback."
+      }
     },
     {
       "path": "/v3/payment/instant-settlements/instant/suggestions",
@@ -1018,7 +1027,8 @@
       "method": "GET",
       "operationId": "listPosTerminals",
       "module": "Terminals",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_terminals"
     },
     {
       "path": "/v2/terminals/branches",
@@ -1039,7 +1049,8 @@
       "method": "GET",
       "operationId": "getTerminal",
       "module": "Terminals",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_terminal"
     },
     {
       "path": "/v2/products",
@@ -1083,7 +1094,8 @@
       "method": "GET",
       "operationId": "getProductTimeline",
       "module": "Products",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_product_timeline"
     },
     {
       "path": "/v2/products/assign/categories",

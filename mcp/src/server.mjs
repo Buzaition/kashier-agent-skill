@@ -23,6 +23,8 @@ import {extendedTools,readExtended} from './extended-reads.mjs';
 
 import {reconciliationTools,readReconciliation} from './reconciliation-reads.mjs';
 
+import {administrationTools,readAdministration} from './administration-reads.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -155,6 +157,17 @@ export function createServer() {
       try{return reply(await readReconciliation(config(),t.operation,input));}
       catch(error){return diagnosticFailure('Test reconciliation read unavailable or identity unverified.',error);}
     });
+  }
+  for(const t of administrationTools){
+    const id=z.string().regex(/^[A-Za-z0-9_-]{1,128}$/),page=z.number().int().min(1).max(1000).optional();
+    const schema=t.kind==='batchList'?z.strictObject({currency:z.enum(['EGP','USD','EUR','GBP']),page}):
+      t.kind==='batchItem'?z.strictObject({id,batchId:id}):
+      t.kind==='terminalList'?z.strictObject({page}):t.kind==='linkEvents'?z.strictObject({id,page}):z.strictObject({id});
+    server.registerTool(t.name,{description:'Minimized test-only administration read: '+t.operation+'. No writes, sharing or financial execution.',
+      inputSchema:schema,annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
+        try{return reply(await readAdministration(config(),t.operation,input));}
+        catch(error){return diagnosticFailure('Test administration read unavailable or identity unverified.',error);}
+      });
   }
   return server;
 }
