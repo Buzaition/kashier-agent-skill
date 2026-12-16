@@ -735,28 +735,32 @@
       "method": "GET",
       "operationId": "listSettledTransactions",
       "module": "Settlement reporting",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_settled_transactions"
     },
     {
       "path": "/v3/payment/settlement/windows",
       "method": "GET",
       "operationId": "listSettlementWindows",
       "module": "Settlement reporting",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_settlement_windows"
     },
     {
       "path": "/v3/payment/settlement/windows/{windowId}",
       "method": "GET",
       "operationId": "getSettlementWindow",
       "module": "Settlement reporting",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_settlement_window"
     },
     {
       "path": "/v3/payment/settlement/windows/{windowId}/batches/{batchId}",
       "method": "GET",
       "operationId": "getSettlementWindowBatch",
       "module": "Settlement reporting",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_settlement_window_batch"
     },
     {
       "path": "/v3/payment/settlement/batches/{batchId}",

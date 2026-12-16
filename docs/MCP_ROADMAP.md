@@ -85,3 +85,5 @@ Phase 5B: 81/81 tests passed; one refunded lifecycle read matched, one paid life
 Phase 5B acceptance matrix: 83/83 tests passed, documented payment read 4/4, reference lifecycle 1/4 (refunded matched, three paid HTTP 400; cause unknown). Keep partial acceptance, PATCH disabled. Phase 5C offline diagnostic guidance implemented, 66 tools and 86 written tests (3 pending). No new API calls or coverage.
 
 Phase 5C accepted: 86/86 tests and diagnostic tool output confirmed. Phase 5D adds two offline payment webhook signature tools, strict minimized signed field validation and public vector. 68 tools, 90 written tests (4 pending); actual provider delivery and durable replay protection pending. No payout signature support or write execution. Pinned coverage unchanged.
+
+Phase 5D accepted offline: 90/90 tests and public vector self-test passed; actual delivery/replay protection pending. Phase 6A four settlement reporting reads implemented, parent-bound batch, strict tenant checks, no exports or execution. 72 tools, 94 written tests (4 pending), 56 network previews, 19 offline previews, 84 pending. Sandbox acceptance pending.

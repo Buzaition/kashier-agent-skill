@@ -62,3 +62,5 @@ import '../mcp/test/lifecycle-acceptance.test.mjs';
 import '../mcp/test/api-error-guidance.test.mjs';
 
 import '../mcp/test/webhook-intelligence.test.mjs';
+
+import '../mcp/test/settlement-reporting.test.mjs';
