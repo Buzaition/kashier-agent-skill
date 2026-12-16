@@ -93,3 +93,5 @@ Phase 6A operator acceptance: 94/94 tests, two authenticated empty settlement li
 Phase 6B: 98/98 tests, account search HTTP 403 (cause unknown), sandbox acceptance blocked. Phase 6C adds three read-only webhook metadata tools with test-mode filtering and parent ownership checks, no secrets or resend. 79 tools, 102 written tests (4 pending); 63 network previews, 19 offline, 77 pending. No new authenticated observation yet.
 
 Phase 6C: 102/102 tests passed; webhook list body envelope observed, parent/record merchant mismatch unresolved. Added exclusive body compatibility and local redacted parent structural probe. 104 written tests (2 pending). No ownership relaxation, new tools or coverage claims.
+
+Phase 6C: 104/104 tests, zero test webhook configurations returned. Transaction detail missing merchant identity; added independent exact owned-order binding, with no fallback for explicit mismatches. 107 written tests (3 pending), 17 authenticated pinned observations, delivery record acceptance pending.

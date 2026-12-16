@@ -29,9 +29,33 @@ async function verifyParent(c,kind,resourceId,fetcher){
  const transfer=kind==='transfer',path=(transfer?'/v2/transfers/':'/v2/aggregator/transactions/')+encodeURIComponent(resourceId);
  const raw=await getJson(path,c.secretKey,fetcher);
  const v=transfer?raw:raw?.body;
- merchant(c,v);
+ merchant(c,v,transfer);
  if(v[transfer?'transferId':'transactionId']!==resourceId)mismatch();
  if(Object.hasOwn(v,'mode')&&v.mode!=='test')mismatch();
+ if(transfer||Object.hasOwn(v,'merchantId'))return 'DIRECT_MERCHANT_MATCH';
+ // Sandbox transaction detail can omit merchantId. Independently bind its
+ // exact order reference, provider order ID and unique transaction to an
+ // explicitly owned order. Never fall back after an explicit mismatch.
+ if(!configurationStatus(c).sandboxFinancialReadsEnabled)throw new SafeDiagnostic('CONFIG_REQUIRED');
+ if(!id(v.merchantOrderId)||!obj(v.order)||!id(v.order.orderId))mismatch();
+ if(Object.hasOwn(v,'merchantPayformanceId')&&v.merchantPayformanceId!==c.merchantId)throw new SafeDiagnostic('MERCHANT_MISMATCH');
+ merchant(c,v.order,false);
+ if(Object.hasOwn(v.order,'mode')&&v.order.mode!=='test')mismatch();
+ const q=new URLSearchParams({search:v.merchantOrderId});
+ const orderResponse=await getJson('/v3/payment/orders?'+q,c.secretKey,fetcher);
+ if(orderResponse?.status!=='SUCCESS')shape(orderResponse);
+ const candidates=rows(orderResponse.data).filter(o=>obj(o)&&o.merchantOrderId===v.merchantOrderId);
+ if(candidates.length!==1)mismatch();
+ const order=candidates[0];
+ merchant(c,order);
+ if(order.orderId!==v.order.orderId||(Object.hasOwn(order,'mode')&&order.mode!=='test'))mismatch();
+ const transactions=rows(order.transactions);
+ if(transactions.some(t=>!obj(t)||!id(t.transactionId)))shape(order);
+ const matches=transactions.filter(t=>t.transactionId===resourceId);
+ if(matches.length!==1)mismatch();
+ merchant(c,matches[0],false);
+ if(Object.hasOwn(matches[0],'mode')&&matches[0].mode!=='test')mismatch();
+ return 'ORDER_TRANSACTION_MATCH';
 }
 export async function readWebhookMetadata(c,operation,input={},fetcher=fetch){
  if(!Object.hasOwn(defs,operation))throw Error('Unsupported operation');
@@ -55,7 +79,7 @@ export async function readWebhookMetadata(c,operation,input={},fetcher=fetch){
   return {...base,items,liveRecordsExcluded:true};
  }
  if(!id(input.resourceId))throw Error('Invalid resource ID');
- await verifyParent(c,kind,input.resourceId,fetcher);
+ const parentOwnershipSource=await verifyParent(c,kind,input.resourceId,fetcher);
  const raw=await getJson('/v2/webhooks/records/'+kind+'/'+encodeURIComponent(input.resourceId),c.secretKey,fetcher);
  if(raw?.success!==true)shape(raw);
  const items=[];
@@ -67,5 +91,5 @@ export async function readWebhookMetadata(c,operation,input={},fetcher=fetch){
   const responses=rows(v.responses??[],100).map(r=>{if(!obj(r)||!http(r.status))shape(r);return {httpStatus:r.status};});
   items.push({webhookId:v.webhookId,eventType:event(v.eventType),status:deliveryStates.has(v.status)?v.status:'OTHER',attempts:v.attempts,responses});
  }
- return {...base,resourceType:kind,resourceId:input.resourceId,parentOwnershipVerified:true,items,liveRecordsExcluded:true};
+ return {...base,resourceType:kind,resourceId:input.resourceId,parentOwnershipVerified:true,parentOwnershipSource,items,liveRecordsExcluded:true};
 }

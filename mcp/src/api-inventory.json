@@ -1234,7 +1234,12 @@
       "operationId": "listWebhooks",
       "module": "Webhooks",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_webhooks"
+      "tool": "kashier_list_sandbox_webhooks",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-17",
+        "evidence": "Operator observed zero returned test webhooks after mode filtering; raw provider list size and nonempty records unverified."
+      }
     },
     {
       "path": "/v2/webhooks",

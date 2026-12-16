@@ -41,3 +41,27 @@ test('observed webhook body envelope preserves ownership checks and rejects ambi
  assert.deepEqual((await read({body:[]})).items,[]);
  for(const body of [{body:[web],data:[]},{body:[web],success:false},{body:[{...web,merchantId:undefined}]},{body:[{...web,merchantId:'other'}]}])await assert.rejects(read(body));
 });
+
+const txPath='/v2/aggregator/transactions/TX1',ordersPath='/v3/payment/orders?search=ORDER-1',recordsPath='/v2/webhooks/records/transaction/TX1';
+const detail={transactionId:'TX1',merchantOrderId:'ORDER-1',order:{orderId:'O1'}};
+const ownedOrder={merchantId:c.merchantId,merchantOrderId:'ORDER-1',orderId:'O1',transactions:[{transactionId:'TX1'}]};
+const linkedRoutes=(v=detail,data=[ownedOrder])=>({[txPath]:{body:v},[ordersPath]:{status:'SUCCESS',data},[recordsPath]:{success:true,body:[record]}});
+const linked=(routes,calls=[],config=c)=>readWebhookMetadata(config,'getWebhookRecordsForTransaction',{resourceId:'TX1'},mock(routes,calls));
+test('missing transaction merchant is independently bound to exact owned order and unique transaction',async()=>{
+ const calls=[],r=await linked(linkedRoutes(),calls);
+ assert.deepEqual(calls,[txPath,ordersPath,recordsPath]);
+ assert.equal(r.parentOwnershipVerified,true);assert.equal(r.parentOwnershipSource,'ORDER_TRANSACTION_MATCH');
+ assert.equal(r.items.length,1);assert.equal(r.deliverySignatureVerified,false);
+ assert.ok(!JSON.stringify(r).includes('private'));
+});
+test('order binding rejects missing or foreign merchant, duplicate orders, mismatched order ID and missing or duplicate transactions',async()=>{
+ for(const data of [[],[{...ownedOrder,merchantId:undefined}],[{...ownedOrder,merchantId:'OTHER'}],[ownedOrder,ownedOrder],[{...ownedOrder,orderId:'O2'}],[{...ownedOrder,transactions:[]}],[{...ownedOrder,transactions:[{transactionId:'TX1'},{transactionId:'TX1'}]}],[{...ownedOrder,mode:'live'}],[{...ownedOrder,transactions:[{transactionId:'TX1',merchantId:'OTHER'}]}]]){
+  const calls=[];await assert.rejects(linked(linkedRoutes(detail,data),calls));assert.deepEqual(calls,[txPath,ordersPath]);
+ }
+});
+test('explicit mismatch never triggers alternate ownership path and order lookup requires financial opt-in',async()=>{
+ for(const v of [{...detail,merchantId:'OTHER'},{...detail,merchantId:null},{...detail,mode:'live'},{...detail,order:{orderId:'O1',merchantId:'OTHER'}},{...detail,merchantPayformanceId:'OTHER'},{...detail,merchantOrderId:'../bad'}]){
+  const calls=[];await assert.rejects(linked(linkedRoutes(v),calls));assert.deepEqual(calls,[txPath]);
+ }
+ const calls=[];await assert.rejects(linked(linkedRoutes(),calls,{...c,financialReads:false}));assert.deepEqual(calls,[txPath]);
+});
