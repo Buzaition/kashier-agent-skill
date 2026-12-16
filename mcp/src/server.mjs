@@ -31,6 +31,8 @@ import {inspectSession,verifyPayment,verifyRefund} from './payment-verification.
 
 import {inspectLifecycle,prepareAbandon,additionalSessionContracts} from './session-lifecycle.mjs';
 
+import {diagnoseApiError,errorIndicators,diagnosticCodes} from './api-error-guidance.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -203,6 +205,7 @@ export function createServer() {
     });
   }
   server.registerTool('kashier_additional_session_contracts',{description:'List two reference integration session routes outside pinned OpenAPI. Not verified or executable.',inputSchema:z.strictObject({}),annotations:{readOnlyHint:true,openWorldHint:false}},async()=>reply(additionalSessionContracts()));
+  server.registerTool('kashier_diagnose_api_error',{description:'Offline troubleshooting guidance from sanitized diagnostic codes, HTTP status and fixed indicators. No root cause guarantee, retries or financial execution.',inputSchema:z.strictObject({code:z.enum(diagnosticCodes),httpStatus:z.number().int().min(100).max(599).optional(),indicators:z.array(z.enum(errorIndicators)).max(15).optional(),operationKind:z.enum(['read','write','unknown']).optional()}),annotations:{readOnlyHint:true,openWorldHint:false}},async input=>{try{return reply(diagnoseApiError(input));}catch{return failure('Invalid diagnostic metadata.');}});
   return server;
 }
 const handle = serveStdio(createServer);

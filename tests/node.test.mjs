@@ -58,3 +58,5 @@ import '../mcp/test/payment-verification.test.mjs';
 import '../mcp/test/session-lifecycle.test.mjs';
 
 import '../mcp/test/lifecycle-acceptance.test.mjs';
+
+import '../mcp/test/api-error-guidance.test.mjs';

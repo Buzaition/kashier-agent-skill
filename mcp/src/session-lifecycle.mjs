@@ -43,6 +43,6 @@ export async function prepareAbandon(c,input,fetcher=fetch){
   warning:'No PATCH sent. This snapshot does not authorize abandonment, retry, cash conversion or fulfillment.'};
 }
 export const additionalSessionContracts=()=>({source:'reference integration; separate from pinned OpenAPI',routes:[
- {method:'GET',path:'/v3/payment/sessions/{sessionId}',status:'sandbox_read_preview',acceptance:'partial_authenticated_record_observed',observations:{refundedSession:'matched_record',paidSession:'HTTP_400_CAUSE_UNKNOWN'},tool:'kashier_inspect_sandbox_session_lifecycle'},
+ {method:'GET',path:'/v3/payment/sessions/{sessionId}',status:'sandbox_read_preview',acceptance:'partial_authenticated_record_observed',observations:{refundedSession:'matched_record',paidSession:'HTTP_400_CAUSE_UNKNOWN',sampleSize:4,refundedMatched:1,paidHttp400:3,documentedPaymentMatched:4},tool:'kashier_inspect_sandbox_session_lifecycle'},
  {method:'PATCH',path:'/v3/payment/sessions/{sessionId}',status:'non_executable_preview',tool:'kashier_prepare_sandbox_abandon_session'}
 ],providerVerified:false,executionEnabled:false});

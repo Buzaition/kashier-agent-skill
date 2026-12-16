@@ -81,3 +81,5 @@ Phase 5A: operator confirmed 75/75 tests and independent sandbox capture verific
 Phase 5A acceptance: 77/77 tests and both actual refund reads verified, no settlement proof. Phase 5B adds two reference session route contracts outside pinned inventory: strict GET lifecycle preview and non-executable PATCH preview, plus separate catalog tool. 65 tools, 81 written tests (4 pending), actual GET compatibility pending. No new write execution; pinned coverage unchanged.
 
 Phase 5B: 81/81 tests passed; one refunded lifecycle read matched, one paid lifecycle read HTTP 400 unknown cause. Added partial reference-route acceptance record and bounded local read-only matrix. 83 tests written (2 pending). No PATCH, no full provider verification, no change to pinned coverage.
+
+Phase 5B acceptance matrix: 83/83 tests passed, documented payment read 4/4, reference lifecycle 1/4 (refunded matched, three paid HTTP 400; cause unknown). Keep partial acceptance, PATCH disabled. Phase 5C offline diagnostic guidance implemented, 66 tools and 86 written tests (3 pending). No new API calls or coverage.

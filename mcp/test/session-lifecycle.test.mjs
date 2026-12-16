@@ -34,5 +34,5 @@ test('lifecycle default denies and preview refuses non synthetic orders before n
 
 test('lifecycle acceptance catalog records mixed sandbox outcomes without claiming full verification',()=>{
  const r=additionalSessionContracts();assert.equal(r.routes[0].acceptance,'partial_authenticated_record_observed');
- assert.equal(r.routes[0].observations.paidSession,'HTTP_400_CAUSE_UNKNOWN');assert.equal(r.providerVerified,false);
+ assert.equal(r.routes[0].observations.paidSession,'HTTP_400_CAUSE_UNKNOWN');assert.equal(r.routes[0].observations.paidHttp400,3);assert.equal(r.routes[0].observations.documentedPaymentMatched,4);assert.equal(r.providerVerified,false);
 });
