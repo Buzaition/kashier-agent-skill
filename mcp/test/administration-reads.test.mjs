@@ -36,3 +36,12 @@ test('administration reads deny writes, invalid inputs and wrong ownership',asyn
  await assert.rejects(readAdministration(c,'getBatch',{id:'B1'},mock({'/v2/batch/B1':{data:{...b,merchantId:'other'}}})));
  await assert.rejects(readAdministration(c,'listBatches',{currency:'EGP'},mock({'/v2/batch?page=1&limit=20&currency=EGP':{data:Array(21).fill(b)}})));
 });
+
+test('terminal data envelope compatibility retains tenant and mode checks',async()=>{
+ const path='/v2/terminals?page=1&limit=20&mode=test&merchantPayformanceId=MID-test';
+ const t={_id:'T1',terminalId:'T2',merchantPayformanceId:c.merchantId,mode:'test',status:'active',serialNo:'private'};
+ const call=body=>readAdministration(c,'listPosTerminals',{},mock({[path]:body}));
+ const r=await call({data:[],pagination:{total:0,page:1,limit:20,pages:0}});assert.deepEqual(r.items,[]);assert.equal(r.pagination.total,0);
+ const d=await call({data:[t]});assert.equal(d.items[0]._id,'T1');assert.ok(!JSON.stringify(d).includes('private'));
+ for(const body of [{data:[],terminals:[]},{data:{}},{data:[{...t,mode:'live'}]},{data:[{...t,merchantPayformanceId:'other'}]},{data:[{...t,merchantPayformanceId:undefined}]},{data:Array(21).fill(t)}])await assert.rejects(call(body));
+});

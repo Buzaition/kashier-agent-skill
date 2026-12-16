@@ -105,3 +105,7 @@ Operator confirmed 54/54 tests and coverage report; eligible instant settlement 
 ## Phase 4D
 
 58/58 tests passed per operator. Empty billing batch read connected; session and statistics shapes observed. Two minimized test GET tools added, plus local shape probe `node --env-file=.env scripts/probe-administration.mjs`. 59 tools, 61 written tests (3 pending), 52 network previews, 19 offline, 88 pending. Nine normalized authenticated endpoint observations. Terminal shape unresolved; stats partial; default session page only. No writes or live access.
+
+## Phase 4D acceptance and compatibility
+
+Operator confirmed 61/61 unit tests and four actual minimized payment-session records (merchant identity checks passed), and partial link statistics normalized successfully. Eleven authenticated normalized endpoint observations, one nonempty merchant record-read endpoint observation. This is not end-to-end financial verification (`sandboxVerified` remains zero). Added terminal list data[] envelope compatibility with strict tenant/test-mode checks and five additional observed integer statistics counters. Two unknown statistics fields remain omitted, no currency inferred. Two regression tests pending (63 written); terminal normalized acceptance and expanded statistics retest pending. 59 tools; coverage unchanged at 52 network previews, 19 offline, 88 pending. No live access or new writes.

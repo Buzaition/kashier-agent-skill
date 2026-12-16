@@ -67,3 +67,5 @@ Phase 4B: 50/50 tests and 11 webhook catalog records confirmed by operator. Adde
 Phase 4C: 54/54 tests passed per operator; eligible instant settlement HTTP 401 unconfirmed cause. Added seven administration read previews and local session/statistics shape probe. 50 network, 19 offline, 90 pending. Four new tests pending, no financial execution or new verified endpoints.
 
 Phase 4D: 58/58 tests passed, billing batch list connected. Added session and partial statistics reads and terminal shape probe. 52 network, 19 offline, 88 pending; 3 new tests pending.
+
+Phase 4D acceptance: operator confirmed 61/61 tests, four nonempty session records and partial statistics read. Eleven normalized authenticated endpoint observations; one nonempty merchant record-read endpoint. Added terminal data[] compatibility and five observed stats counters; two tests pending. Full financial verification remains unconfirmed; coverage unchanged.

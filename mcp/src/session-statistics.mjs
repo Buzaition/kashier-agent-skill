@@ -33,5 +33,12 @@ export async function readPaymentLinkStatistics(c,fetcher=fetch){
  guard(c);
  const d=await getJson('/v2/payment-link/statistics',c.secretKey,fetcher);
  if(!obj(d?.statistics)||!num(d.statistics.totalPaidAmount))shape(d);
- return {mode:'test',statistics:{totalPaidAmount:d.statistics.totalPaidAmount},omittedFieldCount:Object.keys(d.statistics).filter(k=>k!=='totalPaidAmount').length,partial:true,currencyVerified:false,merchantIdentityVerified:false,financialExecutionEnabled:false};
+ const statistics={totalPaidAmount:d.statistics.totalPaidAmount};
+ // These five additional counters were observed on the test API. Missing is not zero.
+ for(const key of ['totalPaymentLinks','paidCount','unpaidCount','expiredCount','cancelledCount']){
+  if(!Object.hasOwn(d.statistics,key))continue;
+  if(!Number.isSafeInteger(d.statistics[key])||d.statistics[key]<0)shape(d);
+  statistics[key]=d.statistics[key];
+ }
+ return {mode:'test',statistics,omittedFieldCount:Object.keys(d.statistics).filter(k=>!Object.hasOwn(statistics,k)).length,partial:true,currencyVerified:false,merchantIdentityVerified:false,financialExecutionEnabled:false};
 }

@@ -19,3 +19,11 @@ test('session and statistics reads require local opt-in and test credentials',as
  const never=()=>assert.fail('no network');
  for(const patch of [{merchantReads:false},{mode:'live'},{secretKey:'ksk_live_fake'}]){await assert.rejects(listPaymentSessions({...c,...patch},never));await assert.rejects(readPaymentLinkStatistics({...c,...patch},never));}
 });
+
+test('observed six numeric statistics fields preserve counts and omit unidentified fields',async()=>{
+ const statistics={totalPaidAmount:0,totalPaymentLinks:5,paidCount:2,unpaidCount:1,expiredCount:1,cancelledCount:1};
+ const r=await readPaymentLinkStatistics(c,mock('/v2/payment-link/statistics',{statistics:{...statistics,unknownOne:'private',unknownTwo:1}}));
+ assert.deepEqual(r.statistics,statistics);assert.equal(r.omittedFieldCount,2);assert.equal(r.partial,true);
+ assert.equal(r.currencyVerified,false);assert.ok(!JSON.stringify(r).includes('private'));
+ for(const invalid of [-1,0.5,'2',null])await assert.rejects(readPaymentLinkStatistics(c,mock('/v2/payment-link/statistics',{statistics:{...statistics,paidCount:invalid}})));
+});

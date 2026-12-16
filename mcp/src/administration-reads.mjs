@@ -62,7 +62,11 @@ export async function readAdministration(c,operation,input={},fetcher=fetch){
  case 'terminalList':
   q.set('mode','test');q.set('merchantPayformanceId',c.merchantId);
   raw=await getJson('/v2/terminals?'+q,c.secretKey,fetcher);
-  return {...base,items:rows(raw?.terminals).map(v=>terminal(c,v)),pagination:pick(raw?.pagination,paginationFields)};
+  // Observed sandbox envelope is data[]; documented envelope is terminals[].
+  if(!obj(raw)||(Object.hasOwn(raw,'terminals')&&Object.hasOwn(raw,'data')))shape(raw);
+  const terminalRows=Object.hasOwn(raw,'terminals')?raw.terminals:raw.data;
+  if(!Array.isArray(terminalRows))shape(raw);
+  return {...base,items:rows(terminalRows).map(v=>terminal(c,v)),pagination:pick(raw.pagination,paginationFields)};
  case 'terminal':
   raw=await getJson('/v2/terminals/'+encodeURIComponent(input.id),c.secretKey,fetcher);
   return {...base,item:terminal(c,raw,input.id)};

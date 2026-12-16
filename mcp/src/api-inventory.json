@@ -20,9 +20,9 @@
       "status": "sandbox_preview",
       "tool": "kashier_list_sandbox_payment_sessions",
       "verification": {
-        "level": "authenticated_shape_observed",
-        "date": "2026-12-16",
-        "evidence": "Operator shape probe succeeded; normalized MCP acceptance pending."
+        "level": "authenticated_record_read_observed",
+        "evidence": "Operator MCP returned four actual test session records with verified merchant IDs, minimized output and pagination total 4. No independent fulfillment or financial reconciliation performed.",
+        "date": "2026-12-16"
       }
     },
     {
@@ -394,9 +394,9 @@
       "status": "sandbox_preview",
       "tool": "kashier_get_sandbox_payment_link_statistics",
       "verification": {
-        "level": "authenticated_shape_observed",
-        "date": "2026-12-16",
-        "evidence": "Operator shape probe succeeded; normalized MCP acceptance pending."
+        "level": "authenticated_partial_statistics_observed",
+        "evidence": "Operator MCP returned numeric totalPaidAmount 0; subsequent shape probe identified five additional numeric counters. Expanded parser pending retest.",
+        "date": "2026-12-16"
       }
     },
     {
@@ -1045,7 +1045,12 @@
       "operationId": "listPosTerminals",
       "module": "Terminals",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_terminals"
+      "tool": "kashier_list_sandbox_terminals",
+      "verification": {
+        "level": "authenticated_shape_observed",
+        "evidence": "Operator probe returned data array (empty) and numeric pagination fields. Normalized tool acceptance pending.",
+        "date": "2026-12-16"
+      }
     },
     {
       "path": "/v2/terminals/branches",
