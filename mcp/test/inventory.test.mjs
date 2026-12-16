@@ -14,8 +14,8 @@ test('catalog counts distinguish documented from executable',()=>{
   assert.equal(c.sandboxVerified,0);
   assert.equal(c.offlineContractPreview,19);
   assert.equal(c.publicEndpointVerified,1);
-  assert.equal(c.authenticatedEndpointVerified,12);
-  assert.equal(c.authenticatedRecordReadObserved,1);
+  assert.equal(c.authenticatedEndpointVerified,14);
+  assert.equal(c.authenticatedRecordReadObserved,3);
   assert.equal(c.authenticatedAlternateResponseObserved,1);
   assert.equal(c.productionEnabled,0);
 });

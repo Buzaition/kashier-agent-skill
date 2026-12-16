@@ -57,14 +57,19 @@ async function evidence(c,input,refund,fetcher){
  if(totalRefunded===null||totalRefunded>expected)shape(o);
  const captures=[],refunds=[],seen=new Set();
  let otherActivity=false,pendingActivity=false;
+ const blockingActivities=[];
+ // Expose only fixed known operation/status labels, never arbitrary provider strings.
+ const knownOperations=new Set(['pay','refund','partial_refund','authorize','capture','void','reversal','3dsecure_verify','3dsecure','authenticate','authentication']);
+ const knownStatuses=new Set(['SUCCESS','FAILURE','PENDING','CREATED','INITIATED','AUTHORIZED','CAPTURED','EXPIRED','CANCELLED','VOIDED','REJECTED','FAILED']);
+ const describe=(t,reason)=>({operation:knownOperations.has(t.operation)?t.operation:'OTHER',status:knownStatuses.has(t.status)?t.status:'OTHER',reason});
  for(const t of o.transactions){
   if(!obj(t))shape(t);
   if(t.operation==='3dsecure_verify')continue;
   if(!id(t.transactionId)||seen.has(t.transactionId)||!state(t.status))mismatch();
   seen.add(t.transactionId);
   if(t.status==='FAILURE')continue;
-  if(t.status!=='SUCCESS'){pendingActivity=true;continue;}
-  if(!['pay','refund','partial_refund'].includes(t.operation)){otherActivity=true;continue;}
+  if(t.status!=='SUCCESS'){pendingActivity=true;blockingActivities.push(describe(t,'UNRESOLVED_STATUS'));continue;}
+  if(!['pay','refund','partial_refund'].includes(t.operation)){otherActivity=true;blockingActivities.push(describe(t,'UNSUPPORTED_SUCCESS_OPERATION'));continue;}
   const amount=minorUnits(t.amount);
   if(t.currency!==s.currency||!amount)shape(t);
   (t.operation==='pay'?captures:refunds).push({transactionId:t.transactionId,amount});
@@ -72,16 +77,26 @@ async function evidence(c,input,refund,fetcher){
  const refunded=refunds.reduce((sum,r)=>sum+r.amount,0);
  const capture=captures.length===1&&captures[0].amount===expected?captures[0]:null;
  const consistent=!!capture&&!otherActivity&&!pendingActivity&&refunded===totalRefunded;
- const base={...safety,sessionId:s.sessionId,merchantOrderId:s.merchantOrderId,orderId:s.orderId,sessionStatus:s.status,
+ const reviewReasons=[];
+ if(!capture)reviewReasons.push('CAPTURE_COUNT_OR_AMOUNT_MISMATCH');
+ if(otherActivity)reviewReasons.push('OTHER_SUCCESS_ACTIVITY');
+ if(pendingActivity)reviewReasons.push('UNRESOLVED_ACTIVITY');
+ if(refunded!==totalRefunded)reviewReasons.push('REFUND_TOTAL_MISMATCH');
+ const base={...safety,reviewReasons,blockingActivities,activityCounts:{transactions:o.transactions.length,successfulPayments:captures.length,successfulRefunds:refunds.length},sessionId:s.sessionId,merchantOrderId:s.merchantOrderId,orderId:s.orderId,sessionStatus:s.status,
   orderStatus:state(o.status)?o.status:null,currency:s.currency,expectedAmount:decimal(expected),providerReportedRefunded:decimal(totalRefunded),
   captureTransactionId:capture?.transactionId??null,requiresReview:!consistent};
  if(!refund){
   const verified=consistent&&s.status==='PAID'&&o.status==='CAPTURED'&&totalRefunded===0;
+  if(s.status!=='PAID')reviewReasons.push('SESSION_NOT_PAID');
+  if(o.status!=='CAPTURED')reviewReasons.push('ORDER_NOT_CAPTURED');
+  if(totalRefunded!==0)reviewReasons.push('REFUNDS_PRESENT');
   return {...base,providerCaptureVerified:verified,requiresReview:!verified};
  }
  const match=refunds.find(t=>t.transactionId===input.refundTransactionId);
  const refundStatusMatches=totalRefunded===expected?s.status==='REFUNDED'&&o.status==='REFUNDED':totalRefunded>0&&s.status==='PARTIALLY_REFUNDED'&&o.status==='PARTIALLY_REFUNDED';
  const verified=consistent&&refundStatusMatches&&match?.amount===expectedRefund;
+ if(!refundStatusMatches)reviewReasons.push('REFUND_STATUS_MISMATCH');
+ if(match?.amount!==expectedRefund)reviewReasons.push('REFUND_TRANSACTION_OR_AMOUNT_MISMATCH');
  return {...base,refundTransactionId:input.refundTransactionId,expectedRefundAmount:decimal(expectedRefund),providerRefundVerified:verified,requiresReview:!verified};
 }
 export const verifyPayment=(c,input,fetcher=fetch)=>evidence(c,input,false,fetcher);

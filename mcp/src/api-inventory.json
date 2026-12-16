@@ -31,7 +31,12 @@
       "operationId": "getPaymentSession",
       "module": "Payment sessions",
       "status": "sandbox_preview",
-      "tool": "kashier_get_sandbox_session"
+      "tool": "kashier_get_sandbox_session",
+      "verification": {
+        "level": "authenticated_record_read_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator inspect and verification returned bound test session with matching merchant, session, order, currency and amount."
+      }
     },
     {
       "path": "/v2/aggregator/transactions",
@@ -55,7 +60,12 @@
       "operationId": "searchOrders",
       "module": "Transactions",
       "status": "sandbox_preview",
-      "tool": "kashier_lookup_sandbox_order"
+      "tool": "kashier_lookup_sandbox_order",
+      "verification": {
+        "level": "authenticated_record_read_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator verification reached exact matched test merchant order and capture transaction; final financial consistency check rejected, requires review."
+      }
     },
     {
       "path": "/v3/payment/export",

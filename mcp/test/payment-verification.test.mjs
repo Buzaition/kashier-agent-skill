@@ -43,3 +43,22 @@ test('verification requires both read opt-ins and refuses live credentials and m
  await assert.rejects(verifyPayment(c,{...input,sessionId:'../other'},never));
  await assert.rejects(verifyPayment(c,{...input,execute:true},never));
 });
+
+test('payment review explains successful unknown operations and unresolved states without leaking raw values',async()=>{
+ const unknown={...capture,transactionId:'TX2',operation:'private-operation',status:'SUCCESS'};
+ const pending={...capture,transactionId:'TX3',operation:'authorize',status:'PENDING'};
+ const r=await verifyPayment(c,input,mock(session,{...order,transactions:[capture,unknown,pending]}));
+ assert.equal(r.providerCaptureVerified,false);assert.equal(r.requiresReview,true);
+ assert.deepEqual(r.reviewReasons,['OTHER_SUCCESS_ACTIVITY','UNRESOLVED_ACTIVITY']);
+ assert.deepEqual(r.blockingActivities,[{operation:'OTHER',status:'SUCCESS',reason:'UNSUPPORTED_SUCCESS_OPERATION'},{operation:'authorize',status:'PENDING',reason:'UNRESOLVED_STATUS'}]);
+ assert.deepEqual(r.activityCounts,{transactions:3,successfulPayments:1,successfulRefunds:0});
+ assert.ok(!JSON.stringify(r).includes('private'));assert.ok(!JSON.stringify(r).includes('TX2'));
+});
+test('review diagnostics distinguish refund totals, state and expected transaction mismatches',async()=>{
+ const r=await verifyPayment(c,input,mock({...session,status:'PENDING'},{...order,status:'AUTHORIZED',totalRefundedAmount:1}));
+ assert.deepEqual(r.reviewReasons,['REFUND_TOTAL_MISMATCH','SESSION_NOT_PAID','ORDER_NOT_CAPTURED','REFUNDS_PRESENT']);
+ assert.equal(r.providerCaptureVerified,false);
+ const refund=await verifyRefund(c,{...input,refundTransactionId:'R1',refundAmount:'10.00'},mock());
+ assert.deepEqual(refund.reviewReasons,['REFUND_STATUS_MISMATCH','REFUND_TRANSACTION_OR_AMOUNT_MISMATCH']);
+ const ok=await verifyPayment(c,input,mock());assert.deepEqual(ok.reviewReasons,[]);assert.deepEqual(ok.blockingActivities,[]);
+});
