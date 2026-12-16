@@ -395,8 +395,8 @@
       "tool": "kashier_get_sandbox_payment_link_statistics",
       "verification": {
         "level": "authenticated_partial_statistics_observed",
-        "evidence": "Operator MCP returned numeric totalPaidAmount 0; subsequent shape probe identified five additional numeric counters. Expanded parser pending retest.",
-        "date": "2026-12-16"
+        "date": "2026-12-16",
+        "evidence": "Operator MCP returned all six supported numeric fields; two fields omitted, currency unconfirmed."
       }
     },
     {
@@ -1047,9 +1047,9 @@
       "status": "sandbox_preview",
       "tool": "kashier_list_sandbox_terminals",
       "verification": {
-        "level": "authenticated_shape_observed",
-        "evidence": "Operator probe returned data array (empty) and numeric pagination fields. Normalized tool acceptance pending.",
-        "date": "2026-12-16"
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator MCP terminal list returned empty items and valid pagination."
       }
     },
     {

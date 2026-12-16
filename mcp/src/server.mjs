@@ -27,6 +27,8 @@ import {administrationTools,readAdministration} from './administration-reads.mjs
 
 import {listPaymentSessions,readPaymentLinkStatistics} from './session-statistics.mjs';
 
+import {inspectSession,verifyPayment,verifyRefund} from './payment-verification.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -177,6 +179,17 @@ export function createServer() {
   ]){
     server.registerTool(name,{description,inputSchema:z.strictObject({}),annotations:{readOnlyHint:true,openWorldHint:true}},async()=>{
       try{return reply(await fn(config()));}catch(error){return diagnosticFailure('Session or statistics test read unavailable or unverified.',error);}
+    });
+  }
+  const verificationId=z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
+  const expectedPayment={sessionId:verificationId,merchantOrderId:verificationId,amount:z.string().max(13),currency:z.enum(['EGP','USD','EUR','GBP'])};
+  for(const [name,fn,inputSchema,description] of [
+    ['kashier_inspect_sandbox_session',inspectSession,z.strictObject({sessionId:verificationId}),'Inspect bound test session identifiers and amount; no payment or fulfillment proof.'],
+    ['kashier_verify_sandbox_payment',verifyPayment,z.strictObject(expectedPayment),'Compare independently supplied expected payment against test session and exact order capture. Read only; never authorizes fulfillment.'],
+    ['kashier_verify_sandbox_refund',verifyRefund,z.strictObject({...expectedPayment,refundTransactionId:verificationId,refundAmount:z.string().max(13)}),'Verify exact test refund transaction and consistent totals. No refund execution.']
+  ]){
+    server.registerTool(name,{description,inputSchema,annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
+      try{return reply(await fn(config(),input));}catch(error){return diagnosticFailure('Test payment evidence unavailable or inconsistent.',error);}
     });
   }
   return server;

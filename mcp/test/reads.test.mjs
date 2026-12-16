@@ -28,7 +28,7 @@ test('reference filtering and paging reject unknown endpoints',async()=>{
 });
 test('order read exact matches only, no raw payment data or fulfillment claim',async()=>{
   const f=mock('/v3/payment/orders?search='+order+'&page=1&limit=20',{status:'SUCCESS',data:[
-    {merchantOrderId:order,status:'CAPTURED',customer:{email:'private'},transactions:[{status:'SUCCESS',operation:'pay',sourceOfFunds:{cardDataToken:'secret'}}]},
+    {merchantOrderId:order,merchantId:c.merchantId,status:'CAPTURED',customer:{email:'private'},transactions:[{status:'SUCCESS',operation:'pay',sourceOfFunds:{cardDataToken:'secret'}}]},
     {merchantOrderId:order+'-other',status:'CAPTURED'}]},c.secretKey);
   const result=await lookupSandboxOrder(c,order,{},f);
   assert.equal(result.items.length,1);assert.equal(result.fulfillmentVerified,false);
@@ -43,4 +43,8 @@ test('transactions require exact order, merchant match and sandbox credentials',
   assert.deepEqual(result.items,[{merchantOrderId:order,transactionId:'TX-test',status:'Approved'}]);
   await assert.rejects(listSandboxTransactions(c,order,{},mock(path,{body:[{...row,merchantId:'other'}]},c.secretKey)));
   await assert.rejects(listSandboxTransactions({...c,secretKey:'ksk_live_fake'},order,{},()=>assert.fail('network forbidden')));
+});
+
+test('order lookup rejects missing merchant identity',async()=>{
+ await assert.rejects(lookupSandboxOrder(c,order,{},mock('/v3/payment/orders?search='+order+'&page=1&limit=20',{status:'SUCCESS',data:[{merchantOrderId:order,transactions:[]}]},c.secretKey)));
 });

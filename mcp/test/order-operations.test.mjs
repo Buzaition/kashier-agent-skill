@@ -25,3 +25,9 @@ test('operation previews reject invalid order identity and unsupported operation
   for(const patch of [{orderId:'../other'},{merchantOrderId:'live-order'},{operation:'PAYOUT'},{currency:undefined},{reason:'x',operation:'CAPTURE'}])
     assert.throws(()=>prepareOrderOperation({...base,operation:'REFUND',amount:'3',currency:'EGP',...patch}));
 });
+
+test('targeted refund preview supports reference contract without execution',()=>{
+ const p=prepareOrderOperation({...base,operation:'REFUND',amount:'40.00',currency:'EGP',targetTransactionId:'TX1'});
+ assert.deepEqual(p.requestPreview.body.transaction,{amount:40,targetTransactionId:'TX1'});assert.equal(p.executionEnabled,false);assert.ok(p.contractNote);
+ for(const patch of [{targetTransactionId:'../TX1'},{operation:'CAPTURE',targetTransactionId:'TX1'}])assert.throws(()=>prepareOrderOperation({...base,operation:'REFUND',amount:'40.00',currency:'EGP',...patch}));
+});

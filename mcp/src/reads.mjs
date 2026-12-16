@@ -55,7 +55,7 @@ export async function lookupSandboxOrder(c,order,{page=1}={},fetcher=fetch){
   const raw=await getJson('/v3/payment/orders?'+query,c.secretKey,fetcher);
   if(raw?.status!=='SUCCESS')throw Error('Order lookup not confirmed');
   const items=array(raw.data).filter(v=>v?.merchantOrderId===order).map(v=>{
-    if(v.merchantId!==undefined&&v.merchantId!==c.merchantId)throw Error('Merchant mismatch');
+    if(v.merchantId!==c.merchantId)throw Error('Merchant mismatch');
     const tx=array(v.transactions??[]);
     return {...project(v,['merchantOrderId','orderId','status','currency','amount','capturedAmount','refundedAmount']),transactions:tx.slice(0,25).map(t=>project(t,transactionFields)),transactionsTruncated:tx.length>25};
   });

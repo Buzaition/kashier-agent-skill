@@ -64,7 +64,10 @@ export function prepareOrderOperation(input){
     if(operation==='VOID'){
       if(!validId(input.targetTransactionId))throw Error('Void requires targetTransactionId');
       body.transaction.targetTransactionId=input.targetTransactionId;
-    }else if(input.targetTransactionId!==undefined)throw Error('Target transaction only supported for void');
+    }else if(input.targetTransactionId!==undefined){
+      if(operation!=='REFUND'||!validId(input.targetTransactionId))throw Error('Invalid target transaction for operation');
+      body.transaction.targetTransactionId=input.targetTransactionId;
+    }
     if(input.reason!==undefined){
       if(operation!=='REFUND'||typeof input.reason!=='string'||input.reason.length>200)throw Error('Invalid refund reason');
       body.reason=input.reason;
@@ -73,6 +76,7 @@ export function prepareOrderOperation(input){
   const common=operation!=='REVERSAL';
   return {mode:'test',kind:'offline_request_preview',executionEnabled:false,providerVerified:false,
     merchantOrderId,expectedCurrency:input.currency??null,
+    ...(operation==='REFUND'&&input.targetTransactionId!==undefined?{contractNote:'Targeted refund field observed in a reference integration; absent from pinned RefundRequest schema. Verify with provider before execution.'}:{}),
     documentedOperation:contract.operationId,
     documentedAlias:{method:'PUT',path:contract.path.replace('{orderId}',orderId),originConfirmed:false},
     requestPreview:{method:'PUT',origin:common?'https://test-fep.kashier.io':null,path:common?'/v3/orders/'+orderId:contract.path.replace('{orderId}',orderId),authentication:'raw secret key in Authorization header',body},
