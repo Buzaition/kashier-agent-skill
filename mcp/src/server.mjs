@@ -37,6 +37,8 @@ import {verifySandboxWebhook,webhookSelfTest,signedFieldNames} from './webhook-i
 
 import {settlementTools,readSettlementReporting} from './settlement-reporting.mjs';
 
+import {balanceTools,readBalanceReporting} from './balance-reporting.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -217,6 +219,13 @@ export function createServer() {
     const inputSchema=t.kind==='windows'?z.strictObject({page,status:z.enum(['all','open','in_progress','closed','failed']).optional()}):t.kind==='window'?z.strictObject({windowId:identifier}):t.kind==='batch'?z.strictObject({windowId:identifier,batchId:identifier}):z.strictObject({page});
     server.registerTool(t.name,{description:'Test-only settlement reporting: '+t.operation+'. Requires financial read opt-in. No bank receipt proof, settlement initiation or export.',inputSchema,annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
       try{return reply(await readSettlementReporting(config(),t.operation,input));}catch(error){return diagnosticFailure('Test settlement reporting unavailable or ownership unverified.',error);}
+    });
+  }
+  for(const t of balanceTools){
+    const accountId=z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
+    const inputSchema=t.kind==='search'?z.strictObject({query:z.string().max(80)}):t.kind==='overview'?z.strictObject({accountId}):z.strictObject({accountId,page:z.number().int().min(1).max(1000).optional()});
+    server.registerTool(t.name,{description:'Test-only account reporting: '+t.operation+'. Requires financial read opt-in. No payouts, exports or inferred balances.',inputSchema,annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
+      try{return reply(await readBalanceReporting(config(),t.operation,input));}catch(error){return diagnosticFailure('Test account reporting unavailable or ownership unverified.',error);}
     });
   }
   return server;

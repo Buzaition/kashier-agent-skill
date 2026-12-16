@@ -9,12 +9,12 @@ test('catalog counts distinguish documented from executable',()=>{
   assert.equal(c.paths,132);
   assert.equal(Object.keys(c.modules).length,21);
   assert.deepEqual({...c.methods},{POST:39,GET:94,PUT:16,DELETE:10});
-  assert.equal(c.sandboxPreview,56);
-  assert.equal(c.pendingReview,84);
+  assert.equal(c.sandboxPreview,60);
+  assert.equal(c.pendingReview,80);
   assert.equal(c.sandboxVerified,0);
   assert.equal(c.offlineContractPreview,19);
   assert.equal(c.publicEndpointVerified,1);
-  assert.equal(c.authenticatedEndpointVerified,14);
+  assert.equal(c.authenticatedEndpointVerified,16);
   assert.equal(c.authenticatedRecordReadObserved,3);
   assert.equal(c.authenticatedAlternateResponseObserved,1);
   assert.equal(c.productionEnabled,0);

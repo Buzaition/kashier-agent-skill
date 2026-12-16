@@ -643,7 +643,8 @@
       "method": "GET",
       "operationId": "getBalanceAccountOverview",
       "module": "Balance and accounts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_get_sandbox_balance_account_overview"
     },
     {
       "path": "/v2/account/overview/payments/{accountId}",
@@ -672,7 +673,8 @@
       "method": "GET",
       "operationId": "listBalanceAccountRecords",
       "module": "Balance and accounts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_balance_records"
     },
     {
       "path": "/v2/account/{accountId}/records/export",
@@ -693,7 +695,8 @@
       "method": "GET",
       "operationId": "searchBalanceAccounts",
       "module": "Balance and accounts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_search_sandbox_balance_accounts"
     },
     {
       "path": "/v2/account/payoutMethod",
@@ -728,7 +731,8 @@
       "method": "GET",
       "operationId": "listBalanceAccountHolds",
       "module": "Balance and accounts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_list_sandbox_balance_holds"
     },
     {
       "path": "/v2/aggregator/settlement-transactions",
@@ -736,7 +740,12 @@
       "operationId": "listSettledTransactions",
       "module": "Settlement reporting",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_settled_transactions"
+      "tool": "kashier_list_sandbox_settled_transactions",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator confirmed empty test page with valid pagination; nonempty records not verified."
+      }
     },
     {
       "path": "/v3/payment/settlement/windows",
@@ -744,7 +753,12 @@
       "operationId": "listSettlementWindows",
       "module": "Settlement reporting",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_settlement_windows"
+      "tool": "kashier_list_sandbox_settlement_windows",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator confirmed empty test page with valid pagination; nonempty records not verified."
+      }
     },
     {
       "path": "/v3/payment/settlement/windows/{windowId}",
