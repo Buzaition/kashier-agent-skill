@@ -44,3 +44,22 @@ test('extended operations default deny and reject arbitrary input before network
  await assert.rejects(readExtended(c,'getPayoutScheduler',{id:'../other'},never));
  await assert.rejects(readExtended(c,'createTransfer',{},never));
 });
+
+test('webhook event catalog accepts observed body envelope and rejects ambiguous or invalid records',async()=>{
+ const path='/v2/webhooks/events';
+ const e={value:'pay',label:'Payment',resource:'transaction',headers:{authorization:'private'}};
+ const r=await readExtended(c,'listWebhookEvents',{},mock(path,{body:[e]}));
+ assert.deepEqual(r.items,[{value:'pay',label:'Payment',resource:'transaction'}]);
+ assert.ok(!JSON.stringify(r).includes('private'));
+ for(const body of [{body:[],data:[]},{body:{}},{body:[{...e,resource:'unknown'}]},{body:[{...e,label:123}]},{body:Array(101).fill(e)}])
+   await assert.rejects(readExtended(c,'listWebhookEvents',{},mock(path,body)));
+});
+test('installment 404 is surfaced without retry or production fallback',async()=>{
+ let calls=0;
+ await assert.rejects(readExtended(c,'getInstallmentBanks',{amount:'1000.00'},async(url,o)=>{
+  calls++;assert.equal(url,'https://test-api.kashier.io/merchant/installments/banks/plans?mid=MID-test&amount=1000.00');
+  assert.equal(o.headers.Authorization,undefined);assert.equal(o.redirect,'error');
+  return new Response('not found',{status:404});
+ }),e=>e.code==='HTTP_ERROR'&&e.status===404);
+ assert.equal(calls,1);
+});

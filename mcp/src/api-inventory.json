@@ -152,7 +152,12 @@
       "operationId": "getInstallmentBanks",
       "module": "Installments",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_installment_banks"
+      "tool": "kashier_list_sandbox_installment_banks",
+      "verification": {
+        "level": "sandbox_http_404_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator observed 404 on documented test endpoint. Cause unconfirmed. No live fallback."
+      }
     },
     {
       "path": "/merchant/installments/plans",
@@ -882,7 +887,12 @@
       "operationId": "listDiscountNames",
       "module": "Fees and discounts",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_discounts"
+      "tool": "kashier_list_sandbox_discounts",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator Inspector returned empty discount list; provider-scoped, no independent record identity verification."
+      }
     },
     {
       "path": "/v3/payment/instant-settlements/instant/eligible-transactions",

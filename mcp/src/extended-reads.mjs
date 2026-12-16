@@ -65,10 +65,14 @@ export async function readExtended(c,operation,input={},fetcher=fetch){
   });
   return {...base,items,requestedCurrency:input.currency,providerScoped:true,quoteVerified:false};
  }
- if(d.kind==='events')return {...base,items:rows(raw,100).map(v=>{
-   requireFields(v,['value','label','resource']);if(!['transaction','transfer'].includes(v.resource)||!id(v.value))shape(v);
+ if(d.kind==='events'){
+  // Observed sandbox envelope: body[], in addition to the documented root array.
+  const events=Array.isArray(raw)?raw:obj(raw)&&raw.data===undefined&&Array.isArray(raw.body)?raw.body:shape(raw);
+  return {...base,items:rows(events,100).map(v=>{
+   requireFields(v,['value','label','resource']);if(typeof v.label!=='string'||!['transaction','transfer'].includes(v.resource)||!id(v.value))shape(v);
    return select(v,['value','label','resource']);
- })};
+  })};
+ }
  if(d.kind==='discounts')return {...base,items:rows(raw?.data,100).map(v=>{
    requireFields(v,['id','discountName','active']);if(!id(v.id)||typeof v.active!=='boolean')shape(v);
    return select(v,['id','discountName','active']);
