@@ -36,3 +36,5 @@ import '../mcp/test/merchant-resources.test.mjs';
 import '../mcp/test/merchant-writes.test.mjs';
 
 import '../mcp/test/financial-reads.test.mjs';
+
+import '../mcp/test/fee-quotes.test.mjs';

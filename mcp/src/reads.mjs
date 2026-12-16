@@ -6,6 +6,9 @@ export async function getJson(path,secret,fetcher) {
   const headers={Accept:'application/json'};
   if(secret) headers.Authorization=secret;
   const response=await fetcher(origin+path,{method:'GET',headers,redirect:'error',signal:AbortSignal.timeout(15000)});
+  return readJsonResponse(response);
+}
+export async function readJsonResponse(response) {
   if(!response.ok) throw Error('Provider read failed');
   const reader=response.body?.getReader();
   if(!reader) throw Error('Missing response body');

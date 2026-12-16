@@ -15,6 +15,8 @@ import { prepareMerchantWrite } from './merchant-writes.mjs';
 
 import {financialTools,readFinancialResource} from './financial-reads.mjs';
 
+import {quoteTransferFee,calculatePaymentFee} from './fee-quotes.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 export function createServer() {
@@ -110,6 +112,16 @@ export function createServer() {
       annotations:{readOnlyHint:true,openWorldHint:true}
     },async input=>{try{return reply(await readFinancialResource(config(),t.operation,input));}catch{return failure('Financial test read unavailable or identity could not be verified.');}});
   }
+  server.registerTool('kashier_quote_sandbox_transfer_fee',{
+    description:'Request a test payout fee quote only, never creates a transfer. May require payout permission and IP allowlist.',
+    inputSchema:z.strictObject({amount:z.string().max(12),method:z.enum(['card','wallet','bank','instant wallet'])}),
+    annotations:{readOnlyHint:true,openWorldHint:true}
+  },async input=>{try{return reply(await quoteTransferFee(config(),input));}catch{return failure('Test transfer fee inquiry unavailable; verify permission, IP allowlist and test support.');}});
+  server.registerTool('kashier_calculate_sandbox_payment_fee',{
+    description:'Calculate a test payment fee quote without creating a payment.',
+    inputSchema:z.strictObject({amount:z.string().max(12),interactionSource:z.enum(['POS','ECOMMERCE'])}),
+    annotations:{readOnlyHint:true,openWorldHint:true}
+  },async input=>{try{return reply(await calculatePaymentFee(config(),input));}catch{return failure('Test payment fee inquiry unavailable; verify permission and test support.');}});
   return server;
 }
 const handle = serveStdio(createServer);

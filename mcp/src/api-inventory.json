@@ -189,7 +189,8 @@
       "method": "POST",
       "operationId": "feeInquiry",
       "module": "Payouts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_quote_sandbox_transfer_fee"
     },
     {
       "path": "/v3/transfers/single",
@@ -351,7 +352,12 @@
       "operationId": "listPaymentLinks",
       "module": "Payment links",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_payment_links"
+      "tool": "kashier_list_sandbox_payment_links",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator MCP Inspector: successful authenticated test-origin empty list with pagination. Nonempty record validation not yet observed."
+      }
     },
     {
       "path": "/v2/payment-link",
@@ -578,7 +584,12 @@
       "operationId": "listBalanceAccountsOverview",
       "module": "Balance and accounts",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_balance_accounts"
+      "tool": "kashier_list_sandbox_balance_accounts",
+      "verification": {
+        "level": "authenticated_empty_list_observed",
+        "date": "2026-12-16",
+        "evidence": "Operator MCP Inspector: successful authenticated test-origin empty list with pagination. Nonempty record validation not yet observed."
+      }
     },
     {
       "path": "/v2/account/overview/{accountId}",
@@ -841,7 +852,8 @@
       "method": "GET",
       "operationId": "calculatePaymentFees",
       "module": "Fees and discounts",
-      "status": "pending_review"
+      "status": "sandbox_preview",
+      "tool": "kashier_calculate_sandbox_payment_fee"
     },
     {
       "path": "/v2/discounts",
