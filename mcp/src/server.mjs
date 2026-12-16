@@ -29,6 +29,8 @@ import {listPaymentSessions,readPaymentLinkStatistics} from './session-statistic
 
 import {inspectSession,verifyPayment,verifyRefund} from './payment-verification.mjs';
 
+import {inspectLifecycle,prepareAbandon,additionalSessionContracts} from './session-lifecycle.mjs';
+
 const reply = value => ({content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = message => ({isError:true,content:[{type:'text',text:message}]});
 const diagnosticFailure=(message,error)=>failure(JSON.stringify({message,...safeDiagnostic(error)}));
@@ -192,6 +194,15 @@ export function createServer() {
       try{return reply(await fn(config(),input));}catch(error){return diagnosticFailure('Test payment evidence unavailable or inconsistent.',error);}
     });
   }
+  for(const [name,fn,description] of [
+    ['kashier_inspect_sandbox_session_lifecycle',inspectLifecycle,'Inspect additional reference session route with exact expected identity and amount. Provider compatibility pending.'],
+    ['kashier_prepare_sandbox_abandon_session',prepareAbandon,'Read synthetic session and prepare a non-executable abandon preview only if open and zero capture. Never sends PATCH.']
+  ]){
+    server.registerTool(name,{description,inputSchema:z.strictObject(expectedPayment),annotations:{readOnlyHint:true,openWorldHint:true}},async input=>{
+      try{return reply(await fn(config(),input));}catch(error){return diagnosticFailure('Test session lifecycle evidence unavailable or inconsistent.',error);}
+    });
+  }
+  server.registerTool('kashier_additional_session_contracts',{description:'List two reference integration session routes outside pinned OpenAPI. Not verified or executable.',inputSchema:z.strictObject({}),annotations:{readOnlyHint:true,openWorldHint:false}},async()=>reply(additionalSessionContracts()));
   return server;
 }
 const handle = serveStdio(createServer);
