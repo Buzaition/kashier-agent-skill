@@ -1281,7 +1281,8 @@
       "operationId": "getWebhookRecordsForTransaction",
       "module": "Webhooks",
       "status": "sandbox_preview",
-      "tool": "kashier_list_sandbox_transaction_webhook_records"
+      "tool": "kashier_list_sandbox_transaction_webhook_records",
+      "acceptanceNote": "Operator confirmed 107/107 tests; two actual calls returned HTTP 404 at an unspecified request stage. Added stage-specific safe diagnostics; no successful delivery-record response observed."
     },
     {
       "path": "/v2/webhooks/records/transfer/{transferId}",

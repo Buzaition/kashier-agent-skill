@@ -29,3 +29,10 @@ test('network errors and malformed JSON do not leak exception or response conten
  assert.deepEqual(safeDiagnostic(new Error('private')),{code:'UNKNOWN_ERROR'});
  assert.deepEqual(safeDiagnostic(new SafeDiagnostic('RESPONSE_SHAPE',{shape:{root:'object',secret:'string',data:'private'}})),{code:'RESPONSE_SHAPE',shape:{root:'object'}});
 });
+
+test('diagnostic stages are allowlisted even after error object mutation',()=>{
+ const e=new SafeDiagnostic('HTTP_ERROR',{status:404,stage:'WEBHOOK_DELIVERY_RECORDS_READ'});
+ assert.deepEqual(safeDiagnostic(e),{code:'HTTP_ERROR',httpStatus:404,stage:'WEBHOOK_DELIVERY_RECORDS_READ'});
+ e.stage='private URL or merchant';assert.deepEqual(safeDiagnostic(e),{code:'HTTP_ERROR',httpStatus:404});
+ assert.deepEqual(safeDiagnostic(new SafeDiagnostic('HTTP_ERROR',{status:404,stage:'private'})),{code:'HTTP_ERROR',httpStatus:404});
+});

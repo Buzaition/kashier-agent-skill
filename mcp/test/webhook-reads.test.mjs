@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readWebhookMetadata} from '../src/webhook-reads.mjs';
+import {safeDiagnostic} from '../src/diagnostics.mjs';
 const c={mode:'test',merchantId:'MID-test',secretKey:'ksk_test_fake',merchantReads:true,financialReads:true};
 const web={_id:'W1',merchantId:c.merchantId,mode:'test',isActive:true,events:['pay','refund','private-event'],url:'https://private.example',headers:{secret:'private'},name:'private'};
 const record={resourceType:'transaction',resourceId:'TX1',webhookId:'W1',eventType:'pay',mode:'test',status:'delivered',attempts:1,payload:{secret:'private'},url:'https://private.example',responses:[{status:200,body:'private'}]};
@@ -64,4 +65,30 @@ test('explicit mismatch never triggers alternate ownership path and order lookup
   const calls=[];await assert.rejects(linked(linkedRoutes(v),calls));assert.deepEqual(calls,[txPath]);
  }
  const calls=[];await assert.rejects(linked(linkedRoutes(),calls,{...c,financialReads:false}));assert.deepEqual(calls,[txPath]);
+});
+
+test('webhook read failures distinguish request stages without retries or sensitive response data',async()=>{
+ const stages=['TRANSACTION_DETAIL_READ','ORDER_OWNERSHIP_READ','WEBHOOK_DELIVERY_RECORDS_READ'];
+ const paths=[txPath,ordersPath,recordsPath],routes=linkedRoutes();
+ for(let i=0;i<paths.length;i++){
+  const calls=[];
+  const fetcher=async(url,opts)=>{
+   const path=url.slice('https://test-api.kashier.io'.length);
+   assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');
+   if(path===paths[i]){calls.push(path);return new Response('private provider response',{status:404});}
+   return mock(routes,calls)(url,opts);
+  };
+  await assert.rejects(readWebhookMetadata(c,'getWebhookRecordsForTransaction',{resourceId:'TX1'},fetcher),error=>{
+   assert.deepEqual(safeDiagnostic(error),{code:'HTTP_ERROR',httpStatus:404,stage:stages[i]});return true;
+  });
+  assert.deepEqual(calls,paths.slice(0,i+1));
+ }
+});
+test('configuration and transfer network errors report their fixed stages',async()=>{
+ for(const [operation,input,stage] of [['listWebhooks',{},'WEBHOOK_CONFIGURATION_READ'],['getWebhookRecordsForTransfer',{resourceId:'T1'},'TRANSFER_DETAIL_READ']]){
+  let calls=0;
+  await assert.rejects(readWebhookMetadata(c,operation,input,async()=>{calls++;throw Error('private credential');}),error=>{
+   assert.deepEqual(safeDiagnostic(error),{code:'NETWORK_ERROR',stage});return true;
+  });assert.equal(calls,1);
+ }
 });

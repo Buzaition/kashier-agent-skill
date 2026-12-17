@@ -25,9 +25,17 @@ const defs={
  getWebhookRecordsForTransfer:{name:'kashier_list_sandbox_transfer_webhook_records',kind:'transfer'}
 };
 export const webhookReadTools=Object.freeze(Object.entries(defs).map(([operation,d])=>Object.freeze({operation,name:d.name,kind:d.kind})));
+// Attach only a fixed request-stage label; preserve the original safe error code.
+async function readAtStage(c,path,stage,fetcher){
+ try{return await getJson(path,c.secretKey,fetcher);}
+ catch(error){
+  if(error instanceof SafeDiagnostic)throw new SafeDiagnostic(error.code,{status:error.status,shape:error.shape,stage});
+  throw new SafeDiagnostic('UNKNOWN_ERROR',{stage});
+ }
+}
 async function verifyParent(c,kind,resourceId,fetcher){
  const transfer=kind==='transfer',path=(transfer?'/v2/transfers/':'/v2/aggregator/transactions/')+encodeURIComponent(resourceId);
- const raw=await getJson(path,c.secretKey,fetcher);
+ const raw=await readAtStage(c,path,transfer?'TRANSFER_DETAIL_READ':'TRANSACTION_DETAIL_READ',fetcher);
  const v=transfer?raw:raw?.body;
  merchant(c,v,transfer);
  if(v[transfer?'transferId':'transactionId']!==resourceId)mismatch();
@@ -42,7 +50,7 @@ async function verifyParent(c,kind,resourceId,fetcher){
  merchant(c,v.order,false);
  if(Object.hasOwn(v.order,'mode')&&v.order.mode!=='test')mismatch();
  const q=new URLSearchParams({search:v.merchantOrderId});
- const orderResponse=await getJson('/v3/payment/orders?'+q,c.secretKey,fetcher);
+ const orderResponse=await readAtStage(c,'/v3/payment/orders?'+q,'ORDER_OWNERSHIP_READ',fetcher);
  if(orderResponse?.status!=='SUCCESS')shape(orderResponse);
  const candidates=rows(orderResponse.data).filter(o=>obj(o)&&o.merchantOrderId===v.merchantOrderId);
  if(candidates.length!==1)mismatch();
@@ -63,7 +71,7 @@ export async function readWebhookMetadata(c,operation,input={},fetcher=fetch){
  if(c.mode!=='test'||!s.merchantConfigured||!s.testSecretConfigured||!s.sandboxMerchantReadsEnabled||(kind==='transfer'&&!s.sandboxFinancialReadsEnabled))throw new SafeDiagnostic('CONFIG_REQUIRED');
  if(!obj(input)||Object.keys(input).some(k=>kind==='list'||k!=='resourceId'))throw Error('Unexpected input');
  if(kind==='list'){
-  const raw=await getJson('/v2/webhooks',c.secretKey,fetcher);
+  const raw=await readAtStage(c,'/v2/webhooks','WEBHOOK_CONFIGURATION_READ',fetcher);
   const items=[],seen=new Set();
   // Observed sandbox envelope; reject ambiguous or explicitly unsuccessful responses.
   const list=Array.isArray(raw)?raw:obj(raw)&&Array.isArray(raw.body)&&!Object.hasOwn(raw,'data')&&(!Object.hasOwn(raw,'success')||raw.success===true)?raw.body:null;
@@ -80,7 +88,7 @@ export async function readWebhookMetadata(c,operation,input={},fetcher=fetch){
  }
  if(!id(input.resourceId))throw Error('Invalid resource ID');
  const parentOwnershipSource=await verifyParent(c,kind,input.resourceId,fetcher);
- const raw=await getJson('/v2/webhooks/records/'+kind+'/'+encodeURIComponent(input.resourceId),c.secretKey,fetcher);
+ const raw=await readAtStage(c,'/v2/webhooks/records/'+kind+'/'+encodeURIComponent(input.resourceId),'WEBHOOK_DELIVERY_RECORDS_READ',fetcher);
  if(raw?.success!==true)shape(raw);
  const items=[];
  for(const v of rows(raw.body)){
