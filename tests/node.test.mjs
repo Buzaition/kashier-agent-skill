@@ -21,3 +21,52 @@ test('sandbox request and response',async()=>{
  assert.equal(result.id,'abc');
 });
 test('live blocked',async()=>assert.rejects(createSession({mode:'live',secretKey:'fake',apiKey:'fake',merchantId:'MID-test'},{}),/Live disabled/));
+
+// Include dependency-free MCP core tests in the existing Node CI entrypoint.
+import '../mcp/test/core.test.mjs';
+
+import '../mcp/test/inventory.test.mjs';
+
+import '../mcp/test/reads.test.mjs';
+
+import '../mcp/test/order-operations.test.mjs';
+
+import '../mcp/test/merchant-resources.test.mjs';
+
+import '../mcp/test/merchant-writes.test.mjs';
+
+import '../mcp/test/financial-reads.test.mjs';
+
+import '../mcp/test/fee-quotes.test.mjs';
+
+import '../mcp/test/diagnostics.test.mjs';
+
+import '../mcp/test/read-acceptance.test.mjs';
+
+import '../mcp/test/extended-reads.test.mjs';
+
+import '../mcp/test/webhook-probe.test.mjs';
+
+import '../mcp/test/reconciliation-reads.test.mjs';
+
+import '../mcp/test/administration-reads.test.mjs';
+
+import '../mcp/test/session-statistics.test.mjs';
+
+import '../mcp/test/payment-verification.test.mjs';
+
+import '../mcp/test/session-lifecycle.test.mjs';
+
+import '../mcp/test/lifecycle-acceptance.test.mjs';
+
+import '../mcp/test/api-error-guidance.test.mjs';
+
+import '../mcp/test/webhook-intelligence.test.mjs';
+
+import '../mcp/test/settlement-reporting.test.mjs';
+
+import '../mcp/test/balance-reporting.test.mjs';
+
+import '../mcp/test/webhook-reads.test.mjs';
+
+import '../mcp/test/webhook-parent-probe.test.mjs';

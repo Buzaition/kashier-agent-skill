@@ -23,3 +23,7 @@ Payment sessions, hosted checkout, webhook verification, reconciliation, refunds
 Initial documentation-based release; runtime compatibility and payment sandbox acceptance have not been independently verified. No credentials required to install. This is not an official Kashier SDK or an endorsement.
 
 [Arabic README](README.ar.md) · [Skill](skills/kashier/SKILL.md) · [Security](SECURITY.md)
+
+## MCP development preview
+
+See [local Kashier MCP](mcp/README.md) and the [implementation roadmap](docs/MCP_ROADMAP.md). The existing skill remains independently installable. The MCP is sandbox-only and not production ready.
